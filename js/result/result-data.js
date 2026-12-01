@@ -267,8 +267,49 @@
         { x: 1235, y: 240, size: 33 },
         { x: 1295, y: 250, size: 45 }
       ]
+    },
+
+    butter: {
+      name: '버터',
+      dir: '@결과/@버터/',
+      miniature: { file: '버터_미니어처.png', x: 317, y: 753, w: 132, h: 153 },
+      targetBubbleBox: { x: 1474, y: 77, w: 410, h: 241 },
+      files: { table: '@결과/@아멜리아/탁자.png' },           // 이 폴더에 없는 공통 파일
+      /* 원본 크기(1.0) 그대로. 케이크 화면 기본_1 (1118,194) → 결과 화면 (1131,197) : +13, +3 */
+      anchor: { x: 1393, y: 934 },              // 기본_1 하단 중앙
+      poses: {
+        basic:  [[CHAR + '버터_기본_1.png', 524, 737, 1131, 197], [CHAR + '버터_기본_2.png', 600, 740, 1083, 195]],   // 도입 · 70
+        eating: [[CHAR + '버터_냠냠_1.png', 573, 734, 1106, 198], [CHAR + '버터_냠냠_2.png', 588, 752, 1107, 193]],
+        sad:    [[CHAR + '버터_슬픔_1.png', 523, 738, 1156, 240], [CHAR + '버터_슬픔_2.png', 573, 743, 1131, 236]],   // 60
+        joy:    [[CHAR + '버터_기쁨_1.png', 572, 738, 1119, 196], [CHAR + '버터_기쁨_2.png', 617, 747, 1078, 194]],   // 80 · 90
+        happy:  [[CHAR + '버터_행복_2.png', 618, 753, 1084, 187], [CHAR + '버터_행복_1.png', 594, 769, 1130, 174]],   // 100 · MAX (시안은 _2)
+        cheekHolding: [[CHAR + '버터_볼_holding.png', 564, 749, 1108, 187]],     // 케이크 화면 값 +13, +3
+        cheekAfter:   [[CHAR + '버터_볼_after.png',   582, 735, 1089, 201]]
+      },
+      anims: {
+        basic:  { src: 'assets/anim/butter_basic.webp',  x: 1059, y: 171, w: 648, h: 788 },
+        eating: { src: 'assets/anim/butter_eating.webp', x: 1082, y: 169, w: 637, h: 800 },
+        sad:    { src: 'assets/anim/butter_sad.webp',    x: 1107, y: 212, w: 621, h: 791 },
+        joy:    { src: 'assets/anim/butter_joy.webp',    x: 1054, y: 170, w: 665, h: 795 },
+        happy:  { src: 'assets/anim/butter_happy.webp',  x: 1060, y: 150, w: 688, h: 817 }
+      },
+      intro:  { dudu: 'normal', target: 'basic', duduBubble: '두두_말풍선_1.png', targetBubble: '버터_말풍선_01.png' },
+      eating: { dudu: 'eating', target: 'eating' },
+      results: {
+        60:  { bubble: '버터_말풍선_60.png',  dudu: 'sad',    target: 'sad' },
+        70:  { bubble: '버터_말풍선_70.png',  dudu: 'normal', target: 'basic' },
+        80:  { bubble: '버터_말풍선_80.png',  dudu: 'happy',  target: 'joy' },
+        90:  { bubble: '버터_말풍선_90.png',  dudu: 'happy',  target: 'joy' },
+        100: { bubble: '버터_말풍선_100.png', dudu: 'joy',    target: 'happy', hearts: true },
+        MAX: { bubble: '버터_말풍선_MAX.png', dudu: 'joy',    target: 'happy', hearts: true }
+      },
+      cheek: { area: { cx: 1298, cy: 422, rx: 68, ry: 60 } },   // 케이크 화면 볼 영역 +13, +3
+      hearts: [
+        { x: 1332, y: 159, size: 57 },
+        { x: 1238, y: 231, size: 33 },
+        { x: 1295, y: 250, size: 45 }
+      ]
     }
-    /* butter: 같은 모양으로 추가 (@결과/@버터/ ... ) */
   };
 
   /* 사도 폴더의 공통 파일 이름 */
