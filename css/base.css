@@ -38,6 +38,18 @@ img {
   overflow: hidden;
 }
 
+/* 핸드폰(터치 화면)에서는 게임 화면 바깥 여백(레터박스)을 모든 화면에서 검정으로
+   - 각 화면 CSS 의 .viewport 배경 · 로딩 화면 가장자리 · 로딩 → 사도 선택 페이드 색을 덮어씀 */
+@media (hover: none) and (pointer: coarse) {
+  :root {
+    --letterbox-top: #000 !important;
+    --letterbox-bottom: #000 !important;
+    --loading-letterbox: #000 !important;
+    --loading-next-bg: #000 !important;
+  }
+  html, body, .viewport { background: #000 !important; }
+}
+
 /* 1920×1080 캔버스 */
 .stage {
   position: absolute;
