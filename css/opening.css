@@ -1,0 +1,106 @@
+/* =========================================================
+   오프닝 스토리 — 1920×1080 캔버스 (좌표는 오프닝_01~06.jpg 시안 측정값)
+   수치 설정(프레임 속도·전환 시간 등)은 js/opening/data.js 의 Opening.CONFIG
+   ========================================================= */
+
+:root {
+  /* 레터박스 (BG 위·아래 끝 색) */
+  --letterbox-top: #fbcfd1;
+  --letterbox-bottom: #ab8165;
+
+  /* 선택 버튼 Hover 전환 */
+  --choice-fade: 0.15s;
+}
+
+.viewport {
+  /* 캔버스 상·하단 위치에 맞춰 BG 그라데이션 연장 */
+  background: linear-gradient(
+    to bottom,
+    var(--letterbox-top) 0,
+    var(--letterbox-top) calc(var(--stage-top, 0px) + 540px * var(--stage-scale, 1)),
+    var(--letterbox-bottom) calc(var(--stage-top, 0px) + 1080px * var(--stage-scale, 1)),
+    var(--letterbox-bottom) 100%
+  );
+}
+
+/* ---------- 레이어 (아래 → 위) ---------- */
+.bg { left: 0; top: 0; width: 1920px; height: 1080px; }
+
+.character,
+.cheek-layer,
+.dialogue-group {
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+}
+
+/* 로딩 완료 전에는 캐릭터·대사창 숨김 (첫 장면은 JS가 페이드인) */
+.stage:not(.is-ready) .character,
+.stage:not(.is-ready) .dialogue-group { opacity: 0; }
+
+/* ---------- 대사창 ---------- */
+.dialogue {
+  position: absolute;
+  left: 211px;
+  top: 673px;
+  width: 1498px;
+  height: 352px;
+  pointer-events: auto;
+}
+.dialogue img {                 /* 장면 전환 시 두 장이 같은 자리에 겹쳐 디졸브 */
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1498px;
+  height: 352px;
+}
+.dialogue.is-passive { cursor: default; }   /* Scene 05: 선택 버튼으로만 진행 */
+.dialogue:focus-visible { outline: 3px solid rgba(80, 140, 70, 0.6); outline-offset: -18px; border-radius: 180px; }
+
+/* ---------- Scene 05 선택 버튼 ---------- */
+.choice-btn {
+  position: absolute;
+  left: 1250px;
+  top: 882px;
+  width: 340px;
+  height: 87px;
+  pointer-events: auto;
+}
+.choice-btn[hidden] { display: none; }
+.choice-btn__img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 340px;
+  height: 87px;
+  transition: opacity var(--choice-fade) ease;
+}
+.choice-btn__img--hover { opacity: 0; }
+.choice-btn:hover .choice-btn__img--hover,
+.choice-btn:focus-visible .choice-btn__img--hover { opacity: 1; }
+
+/* ---------- SKIP ---------- */
+.skip-btn {
+  left: 1761px;
+  top: 1018px;
+  width: 133px;
+  height: 61px;
+}
+.skip-btn img { width: 133px; height: 61px; }
+.skip-btn::after {               /* 터치·클릭 영역만 조금 넓힘 (보이지 않음) */
+  content: "";
+  position: absolute;
+  inset: -6px -8px;
+}
+
+/* 종료 후 입력 막기 */
+.stage.is-finished .dialogue,
+.stage.is-finished .choice-btn,
+.stage.is-finished .skip-btn,
+.stage.is-finished .cheek-hit { pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .choice-btn__img { transition: none; }
+}

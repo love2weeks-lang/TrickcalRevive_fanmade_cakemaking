@@ -1,0 +1,17 @@
+/* =========================================================
+   토핑 선택 (STEP 2/3) — 공통 레이아웃은 cake-screen.css
+   ========================================================= */
+.title       { left: 682px; top: 76px; width: 555px; height: 74px; }
+.palette-bg  { left: 231px; top: 192px; width: 273px; height: 573px; }
+
+/* ---------- 토핑: 이전 토핑과 새 토핑이 겹치지 않도록 같은 순간에 교체 ---------- */
+.toppings { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; isolation: isolate; }
+.topping {
+  position: absolute;
+  opacity: 0;                  /* 투명하게만 숨김 → 이미지가 준비된 상태라 바꿀 때 깜빡이지 않음 */
+}
+.topping.is-active { opacity: 1; }
+
+/* ---------- 선택 버튼: 체크 이미지만 ---------- */
+.check-img { position: absolute; left: 0; top: 0; visibility: hidden; }
+.is-selected .check-img { visibility: visible; }

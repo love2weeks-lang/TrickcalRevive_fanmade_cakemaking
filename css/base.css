@@ -1,0 +1,64 @@
+/* =========================================================
+   공통 베이스 — 1920×1080 디자인 캔버스 (메인화면·오프닝 공용)
+   배율은 js/common/stage-fit.js 가 .viewport 의 --stage-scale 로 지정
+   ========================================================= */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--letterbox-top, #000);
+}
+
+/* 스크롤·선택·드래그 방지 */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  display: block;
+  -webkit-user-drag: none;
+  user-select: none;
+  pointer-events: none; /* 이미지 자체는 이벤트를 받지 않음 (버튼·히트영역이 받음) */
+}
+
+/* 뷰포트: 창 전체. 레터박스 배경은 각 페이지 CSS에서 지정 */
+.viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* 1920×1080 캔버스 */
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform: translate(-50%, -50%) scale(var(--stage-scale, 1));
+  transform-origin: 50% 50%;
+  overflow: hidden;
+}
+
+.stage > * { position: absolute; margin: 0; }
+
+/* 이미지형 버튼 공통 리셋 */
+.img-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}

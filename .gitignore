@@ -1,0 +1,20 @@
+# ---------------------------------------------------------
+# GitHub 에 올리지 않는 파일 (게임 실행에 쓰이지 않음)
+# ---------------------------------------------------------
+
+# 원본 작업 파일 — GitHub 는 100MB 넘는 파일을 받지 않음 (결과 PSD 는 약 220MB)
+*.psd
+*.mov
+
+# 시안(참고) 이미지 — 게임은 .png / .webp 만 사용
+*.jpg
+*.jpeg
+
+# 애니메이션 생성 미리보기 (tools/pose_interpolate.py --preview)
+assets/anim/_preview/
+
+# 로컬 개발 설정
+.claude/
+__pycache__/
+Thumbs.db
+desktop.ini

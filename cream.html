@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>두두의 크리스마스 케이크 대작전! — 생크림 선택</title>
+
+  <link rel="preload" as="image" href="@생크림선택/BG.png">
+  <link rel="preload" as="image" href="@생크림선택/책상.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/character.css">
+  <link rel="stylesheet" href="css/cake-screen.css">
+  <link rel="stylesheet" href="css/cream.css">
+</head>
+<body>
+  <main class="viewport">
+    <div class="stage" id="stage">
+      <!-- 1 배경 -->
+      <img class="bg" src="@생크림선택/BG.png" alt="" width="1920" height="1080" draggable="false">
+      <!-- 2 캐릭터 (책상 뒤) -->
+      <div class="character" id="character" aria-hidden="true"></div>
+      <!-- 3 말풍선 -->
+      <img class="bubble" id="bubble" alt="" width="410" height="241" draggable="false">
+      <!-- 4 책상 -->
+      <img class="desk" src="@생크림선택/책상.png" alt="" width="1920" height="419" draggable="false">
+      <!-- 5 케이크 -->
+      <div class="cake" id="cake" aria-hidden="true"></div>
+      <!-- 볼 잡기 영역 -->
+      <div class="cheek-layer" id="cheekLayer"></div>
+      <!-- 6 선택 UI -->
+      <h1 class="title"><img src="@생크림선택/생크림컬러를골라주세요.png" alt="생크림 컬러를 골라 주세요!" width="759" height="71" draggable="false"></h1>
+      <div class="palette" id="palette" role="radiogroup" aria-label="생크림 컬러"></div>
+      <!-- 7 하단 정보 · 화살표 -->
+      <div class="info" id="info" aria-live="polite"></div>
+      <button type="button" class="arrow arrow--prev img-btn" id="prevBtn" aria-label="사도 선택으로 돌아가기">
+        <img class="arrow__base" src="@생크림선택/화살표_left.png" alt="" width="170" height="182" draggable="false">
+        <img class="arrow__hover" src="@토핑선택/화살표_left_hover.png" alt="" width="170" height="182" draggable="false">
+      </button>
+      <button type="button" class="arrow arrow--next img-btn" id="nextBtn" aria-label="토핑 선택으로 진행">
+        <img class="arrow__base" src="@생크림선택/화살표_right.png" alt="" width="170" height="182" draggable="false">
+        <img class="arrow__hover" src="@토핑선택/화살표_right_hover.png" alt="" width="170" height="182" draggable="false">
+      </button>
+    </div>
+  </main>
+
+  <script src="js/common/stage-fit.js"></script>
+  <script src="js/common/game-state.js"></script>
+  <!-- 오프닝 캐릭터 시스템 재사용 (설정값 · Idle · 볼 인터랙션) -->
+  <script src="js/opening/data.js"></script>
+  <script src="js/opening/character-animator.js"></script>
+  <script src="js/opening/cheek-interaction.js"></script>
+  <script src="js/cake/apostles.js"></script>
+  <script src="js/cake/cream-data.js"></script>
+  <script src="js/cake/satisfaction.js"></script>
+  <script src="js/cake/joy-reaction.js"></script>
+  <script src="js/cake/cake-screen.js"></script>
+  <script src="js/cake/cream.js"></script>
+</body>
+</html>

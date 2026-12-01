@@ -1,0 +1,45 @@
+/* =========================================================
+   사도 선택 — 1920×1080 캔버스 (좌표는 @사도선택/사도선택.jpg 시안 측정값)
+   ========================================================= */
+:root {
+  --letterbox-top: #ffdfe0;      /* BG 위·아래 끝 색 */
+  --letterbox-bottom: #ffc6cc;
+  --card-fade: 0.15s;            /* 카드 off → on 전환 */
+  --enter-fade: 0.3s;            /* 로딩 화면에서 넘어왔을 때 등장 페이드 */
+}
+
+/* 로딩 화면에서 넘어온 경우: 이미지 준비 후 부드럽게 나타남 (html.from-loading 은 select.html 머리 스크립트가 지정) */
+html.from-loading .stage { opacity: 0; transition: opacity var(--enter-fade) ease-out; }
+html.from-loading .stage.is-ready { opacity: 1; }
+
+.viewport {
+  background: linear-gradient(
+    to bottom,
+    var(--letterbox-top) 0,
+    var(--letterbox-top) calc(var(--stage-top, 0px) + 540px * var(--stage-scale, 1)),
+    var(--letterbox-bottom) calc(var(--stage-top, 0px) + 1080px * var(--stage-scale, 1)),
+    var(--letterbox-bottom) 100%
+  );
+}
+
+.bg { left: 0; top: 0; width: 1920px; height: 1080px; }
+.select-title { left: 559px; top: 287px; width: 805px; height: 55px; }
+.cards { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+
+/* 카드: 위치·크기는 JS가 데이터대로 지정 */
+.card { position: absolute; pointer-events: auto; }
+.card__img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.card__img--on { opacity: 0; transition: opacity var(--card-fade) ease; }
+.card:hover .card__img--on,
+.card:focus-visible .card__img--on,
+.card.is-selected .card__img--on { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card__img--on, html.from-loading .stage { transition: none; }
+}

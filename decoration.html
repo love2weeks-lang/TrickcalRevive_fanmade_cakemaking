@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>두두의 크리스마스 케이크 대작전! — 장식 선택</title>
+
+  <link rel="preload" as="image" href="@생크림선택/BG.png">
+  <link rel="preload" as="image" href="@생크림선택/책상.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/character.css">
+  <link rel="stylesheet" href="css/cake-screen.css">
+  <link rel="stylesheet" href="css/decoration.css">
+</head>
+<body>
+  <main class="viewport">
+    <div class="stage" id="stage">
+      <img class="bg" src="@생크림선택/BG.png" alt="" width="1920" height="1080" draggable="false">
+      <div class="character" id="character" aria-hidden="true"></div>
+      <img class="desk" src="@생크림선택/책상.png" alt="" width="1920" height="419" draggable="false">
+      <!-- 케이크 (아래 → 위): 생크림 본체 → 장식 레이어2 → 토핑 → 장식 레이어1 → 장식 레이어0 -->
+      <div class="cake" id="cake" aria-hidden="true"></div>
+      <div class="deco-layer deco-layer--2" id="decoLayer2" aria-hidden="true"></div>
+      <div class="deco-layer deco-layer--topping" id="toppingLayer" aria-hidden="true"></div>
+      <div class="deco-layer deco-layer--1" id="decoLayer1" aria-hidden="true"></div>
+      <div class="deco-layer deco-layer--0" id="decoLayer0" aria-hidden="true"></div>
+      <div class="cheek-layer" id="cheekLayer"></div>
+      <!-- 선택 UI -->
+      <h1 class="title"><img src="@장식선택/장식을골라주세요.png" alt="장식을 골라 주세요!" width="577" height="74" draggable="false"></h1>
+      <div class="palette" id="palette" role="radiogroup" aria-label="장식"></div>
+      <!-- 하단 정보 · 화살표 -->
+      <div class="info" id="info" aria-live="polite"></div>
+      <button type="button" class="arrow arrow--prev img-btn" id="prevBtn" aria-label="토핑 선택으로 돌아가기">
+        <img class="arrow__base" src="@생크림선택/화살표_left.png" alt="" width="170" height="182" draggable="false">
+        <img class="arrow__hover" src="@토핑선택/화살표_left_hover.png" alt="" width="170" height="182" draggable="false">
+      </button>
+      <button type="button" class="arrow arrow--next img-btn" id="nextBtn" aria-label="케이크 완성하기">
+        <img class="arrow__base" src="@생크림선택/화살표_right.png" alt="" width="170" height="182" draggable="false">
+        <img class="arrow__hover" src="@토핑선택/화살표_right_hover.png" alt="" width="170" height="182" draggable="false">
+      </button>
+    </div>
+  </main>
+
+  <script src="js/common/stage-fit.js"></script>
+  <script src="js/common/game-state.js"></script>
+  <!-- 오프닝 캐릭터 시스템 재사용 (설정값 · Idle · 볼 인터랙션) -->
+  <script src="js/opening/data.js"></script>
+  <script src="js/opening/character-animator.js"></script>
+  <script src="js/opening/cheek-interaction.js"></script>
+  <script src="js/cake/apostles.js"></script>
+  <script src="js/cake/cream-data.js"></script>
+  <script src="js/cake/topping-data.js"></script>
+  <script src="js/cake/decoration-data.js"></script>
+  <script src="js/cake/satisfaction.js"></script>
+  <script src="js/cake/joy-reaction.js"></script>
+  <script src="js/cake/cake-screen.js"></script>
+  <script src="js/cake/decoration.js"></script>
+</body>
+</html>

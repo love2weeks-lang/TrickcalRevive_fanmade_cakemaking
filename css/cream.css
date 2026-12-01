@@ -1,0 +1,27 @@
+/* =========================================================
+   생크림 선택 (STEP 1/3) — 공통 레이아웃은 cake-screen.css
+   ========================================================= */
+.bubble { left: 1461px; top: 74px; width: 410px; height: 241px; }
+.title  { left: 580px; top: 78px; width: 759px; height: 71px; }
+
+/* ---------- 케이크: 새 이미지가 위에서 나타난 뒤 이전 이미지가 사라짐 (가운데가 비치지 않음) ---------- */
+.cake img {
+  position: absolute; left: 0; top: 0;
+  opacity: 0; z-index: 1;
+  transition: opacity calc(var(--cake-fade) / 2) ease-in calc(var(--cake-fade) / 2);
+}
+.cake img.is-active { opacity: 1; z-index: 2; transition: opacity calc(var(--cake-fade) * 0.75) ease-out; }
+
+/* ---------- 컬러 버튼 ---------- */
+.color-img { position: absolute; left: 0; top: 0; transition: transform 0.12s ease-out; }
+.color-img--on { visibility: hidden; }
+.is-selected .color-img--on { visibility: visible; }
+.is-selected .color-img--off { visibility: hidden; }
+@media (hover: hover) {
+  .palette-btn:hover .color-img { transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cake img, .cake img.is-active, .color-img { transition: none; }
+  .palette-btn:hover .color-img { transform: none; }
+}

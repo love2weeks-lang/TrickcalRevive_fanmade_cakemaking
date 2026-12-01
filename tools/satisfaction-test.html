@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>만족도 계산 테스트</title>
+<pre id="out"></pre>
+<script src="../js/common/game-state.js"></script>
+<script src="../js/cake/satisfaction.js"></script>
+<script>
+  // 기획서 표를 그대로 옮긴 기대값 (구현 데이터와 별개)
+  var C = { '스트로베리': '01', '솔티 카라멜': '02', '레몬 커스터드': '03', '청사과 요거트': '04', '크림 소다': '05', '블루베리 요거트': '06', '라벤더 그레이프': '07', '밀크 초콜렛': '08' };
+  var T = { '딸기': '01', '버터쿠키': '02', '견과류': '03', '레몬': '04', '체리': '05', '블루베리': '06', '고구마': '07', '초콜렛': '08' };
+  var D = { '리본': '01', '별사탕': '02', '스프링클': '03', '눈사람': '04', '날개': '05', '트리': '06', '산타 피규어': '07', '나뭇잎': '08' };
+  var SPEC = {
+    amelia: ['밀크 초콜렛', '견과류,딸기,초콜렛', '리본,나뭇잎'],
+    butter: ['솔티 카라멜,레몬 커스터드', '고구마,버터쿠키', '산타 피규어,눈사람,트리'],
+    seline: ['스트로베리,라벤더 그레이프', '딸기,체리', '리본,트리'],
+    sylvia: ['레몬 커스터드,블루베리 요거트', '레몬,블루베리', '날개,별사탕,트리'],
+    daya: ['블루베리 요거트,크림 소다', '레몬,체리', '날개,스프링클,트리']
+  };
+  var lines = [], fail = 0, total = 0;
+  function check(name, got, want) { total++; if (got !== want) { fail++; lines.push('FAIL ' + name + ' got ' + got + ' want ' + want); } return got === want; }
+  function calc(ch, c, t, d) { return Cake.calculateSatisfaction({ selectedCharacterId: ch, selectedCreamId: c, selectedToppingId: t, selectedDecorationId: d }); }
+
+  // 기획서 검수 6종 × 사도 5명
+  Object.keys(SPEC).forEach(function (ch) {
+    var p = SPEC[ch].map(function (s) { return s.split(','); });
+    function pick(map, list, like) { return map[Object.keys(map).filter(function (n) { return (list.indexOf(n) >= 0) === like; })[0]]; }
+    [[1, 1, 1, 100], [1, 1, 0, 90], [0, 1, 0, 80], [1, 0, 1, 80], [0, 0, 1, 70], [0, 0, 0, 60]].forEach(function (r) {
+      var res = calc(ch, pick(C, p[0], !!r[0]), pick(T, p[1], !!r[1]), pick(D, p[2], !!r[2]));
+      lines.push((check(ch + ' ' + r, res.score, r[3]) ? 'ok   ' : 'FAIL ') + ch + ' 생크림' + r[0] + ' 토핑' + r[1] + ' 장식' + r[2] + ' → ' + res.score);
+    });
+    // 512 조합 전수
+    var hidden = 0;
+    Object.keys(C).forEach(function (c) { Object.keys(T).forEach(function (t) { Object.keys(D).forEach(function (d) {
+      var res = calc(ch, C[c], T[t], D[d]);
+      var want = 60 + (p[0].indexOf(c) >= 0 ? 10 : 0) + (p[1].indexOf(t) >= 0 ? 20 : 0) + (p[2].indexOf(d) >= 0 ? 10 : 0);
+      check([ch, c, t, d].join(), res.score, want);
+      if (res.isHidden) { hidden++; check('hidden', c + ',' + t + ',' + (d === '트리' ? '별사탕' : d), '청사과 요거트,초콜렛,별사탕'); }
+    }); }); });
+    check(ch + ' hidden count', hidden, 2);     // 별사탕 · 트리
+  });
+  lines.push('', 'total ' + total + ', fail ' + fail);
+  document.getElementById('out').textContent = lines.join('\n');
+</script>

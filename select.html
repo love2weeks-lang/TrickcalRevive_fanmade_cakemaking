@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>두두의 크리스마스 케이크 대작전! — 사도 선택</title>
+
+  <!-- 오프닝 로딩 화면에서 넘어왔으면 이미지 준비 후 페이드인 (css/select.css) -->
+  <script>
+    try {
+      if (sessionStorage.getItem('loadingScreen:handoff') === '1') {
+        sessionStorage.removeItem('loadingScreen:handoff');
+        document.documentElement.classList.add('from-loading');
+      }
+    } catch (e) {}
+  </script>
+
+  <link rel="preload" as="image" href="@사도선택/BG.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/select.css">
+</head>
+<body>
+  <main class="viewport">
+    <div class="stage" id="stage">
+      <img class="bg" src="@사도선택/BG.png" alt="" width="1920" height="1080" draggable="false">
+      <h1 class="select-title">
+        <img src="@사도선택/케이크를 선물할 사도를 선택해 주세요!.png" alt="케이크를 선물할 사도를 선택해 주세요!" width="805" height="55" draggable="false">
+      </h1>
+      <!-- 사도 카드: js/select/select.js 가 Select.apostles 데이터로 생성 -->
+      <div class="cards" id="cards" role="group" aria-label="사도 선택"></div>
+    </div>
+  </main>
+
+  <script src="js/common/stage-fit.js"></script>
+  <script src="js/common/game-state.js"></script>
+  <script src="js/select/data.js"></script>
+  <script src="js/select/select.js"></script>
+</body>
+</html>

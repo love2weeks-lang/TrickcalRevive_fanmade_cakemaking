@@ -1,0 +1,31 @@
+/* =========================================================
+   장식 선택 (STEP 3/3) — 공통 레이아웃은 cake-screen.css
+   케이크 레이어 순서는 HTML 순서로 고정:
+   .cake(생크림) → 레이어2 → 토핑 → 레이어1 → 레이어0
+   ========================================================= */
+.title { left: 671px; top: 76px; width: 577px; height: 74px; }
+
+/* 모든 케이크 레이어는 1920×1080 캔버스 좌표 그대로 (각 PNG 는 고유 위치·크기 유지) */
+.deco-layer { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; isolation: isolate; }
+.deco-layer img { position: absolute; }
+
+/* ---------- 장식: 한 장식의 레이어들은 같은 순간 같은 속도로 함께 바뀜 ----------
+   이전 장식은 즉시 사라지고(겹쳐 보이지 않음), 새 장식만 생크림과 같은 속도로 나타남 */
+.deco { opacity: 0; transition: none; }
+.deco.is-active { opacity: 1; transition: opacity var(--cake-fade) ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .deco.is-active { transition: none; }
+}
+
+/* ---------- 선택 버튼: 기본 이미지 + 체크 이미지 ---------- */
+.palette-btn img { position: absolute; left: 0; top: 0; transition: transform 0.12s ease-out; }
+.palette-btn .check-img { visibility: hidden; }
+.palette-btn.is-selected .check-img { visibility: visible; }
+.palette-btn.is-selected .base-img { visibility: hidden; }
+@media (hover: hover) {                                   /* 생크림 버튼과 같은 Hover */
+  .palette-btn:hover img { transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .palette-btn img { transition: none; }
+  .palette-btn:hover img { transform: none; }
+}

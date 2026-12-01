@@ -1,0 +1,125 @@
+/* =========================================================
+   두두의 크리스마스 케이크 대작전! — 메인화면
+   기준 캔버스: 1920 × 1080 (좌표는 KV_수정.jpg 에서 측정한 px 그대로)
+   모든 모션은 transform · opacity 만 사용 → 레이아웃 이동 없음,
+   .stage 전체가 비율 그대로 스케일되므로 모션 좌표도 함께 대응
+   ========================================================= */
+
+:root {
+  /* ---------- 레터박스 (16:9가 아닌 창의 남는 영역) ---------- */
+  --letterbox-top: #fbced0;      /* BG 상단 색 */
+  --letterbox-bottom: #f7afb8;   /* BG 하단(테이블보) 색 */
+
+  /* ---------- 등장 타임라인 (페이지 로드 완료 시점 = 0) ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);   /* 부드러운 Ease-out, 튕김 없음 */
+
+  /* A. 서브타이틀 '두두와 함께하는' */
+  --sub-delay: 0.1s;
+  --sub-duration: 0.6s;
+  --sub-from-y: 10px;
+
+  /* B. 메인타이틀 — 서브타이틀이 끝나고 0.2초 뒤 (0.1 + 0.6 + 0.2) */
+  --title-delay: 0.9s;
+  --title-duration: 0.8s;
+  --title-from-y: 12px;
+  --title-from-scale: 0.97;
+
+  /* C. GAME START — 바로 표시 (등장 모션 없음) */
+  --btn-hover-scale: 1.04;
+  --btn-hover-duration: 0.2s;
+  --btn-hover-brightness: 1.05;
+  --btn-press-scale: 0.97;
+
+  /* D. 두두: 0.5초마다 빠르게 통통 튀었다가 제자리 */
+  --dudu-duration: 0.5s;
+  --dudu-hop: -8px;              /* 점프 높이 */
+}
+
+/* 서브타이틀이 TITLE.png 에 합쳐져 있는 동안: 타이틀 한 덩어리가 처음부터 등장 */
+.stage:not(.has-subtitle) {
+  --title-delay: 0.1s;
+}
+
+.viewport {
+  background: linear-gradient(to bottom,
+    var(--letterbox-top) 0, var(--letterbox-top) 50%,
+    var(--letterbox-bottom) 50%, var(--letterbox-bottom) 100%);
+}
+
+/* ---------- 배치 ---------- */
+.bg        { left: 0;     top: 0;   width: 1920px; height: 1080px; }
+.dudu      { left: 484px; top: 309px; width: 951px; height: 598px; }
+.title     { left: 320px; top: 77px;  width: 1273px; height: 223px; font-size: 0; }
+.start-btn { left: 736px; top: 925px; width: 448px; height: 120px; }
+/* .subtitle { left: ?; top: ?; }  ← 분리 PNG 를 받으면 측정해서 지정 */
+
+/* =========================================================
+   로드 완료(.is-ready) 전에는 일시정지 → 진입할 때마다 0초부터 1회 실행
+   ========================================================= */
+.subtitle, .title, .dudu__img { animation-play-state: paused; }
+.stage.is-ready .subtitle,
+.stage.is-ready .title,
+.stage.is-ready .dudu__img { animation-play-state: running; }
+
+/* ---------- A. 서브타이틀 ---------- */
+.subtitle {
+  animation: sub-in var(--sub-duration) ease-out var(--sub-delay) 1 both;
+}
+@keyframes sub-in {
+  from { opacity: 0; transform: translateY(var(--sub-from-y)); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- B. 메인타이틀: 진입 시 리빌 1회, 이후 그대로 고정 ---------- */
+.title {
+  transform-origin: 50% 50%;
+  animation: title-in var(--title-duration) var(--ease-out) var(--title-delay) 1 both;
+}
+@keyframes title-in {
+  from { opacity: 0; transform: translateY(var(--title-from-y)) scale(var(--title-from-scale)); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- C. 두두: 빠르게 통통 튀었다가 제자리 (회전·크기 변화 없음) ---------- */
+.dudu__img {
+  transform-origin: 50% 100%;
+  will-change: transform;
+  animation: dudu-hop var(--dudu-duration) linear 0s infinite;
+}
+@keyframes dudu-hop {
+  0%   { transform: translateY(0);               animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); } /* 빠르게 위로 */
+  32%  { transform: translateY(var(--dudu-hop)); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4); } /* 가속하며 착지 */
+  64%, 100% { transform: translateY(0); }                                                                     /* 제자리에서 잠깐 */
+}
+
+/* ---------- D. GAME START: 등장 지연·페이드 없이 화면과 함께 바로 표시 ---------- */
+.start-btn__body {
+  position: absolute; inset: 0;
+  transform-origin: 50% 50%;
+  transition: transform var(--btn-hover-duration) ease-out, filter var(--btn-hover-duration) ease-out;
+}
+.start-btn__img { position: absolute; left: 0; top: 0; }
+.start-btn__img--hover { opacity: 0; transition: opacity var(--btn-hover-duration) ease-out; }
+
+@media (hover: hover) {
+  .start-btn:hover .start-btn__body { transform: scale(var(--btn-hover-scale)); filter: brightness(var(--btn-hover-brightness)); }
+  .start-btn:hover .start-btn__img--hover { opacity: 1; }
+}
+.start-btn:focus-visible .start-btn__body { transform: scale(var(--btn-hover-scale)); filter: brightness(var(--btn-hover-brightness)); }
+.start-btn:focus-visible .start-btn__img--hover { opacity: 1; }
+.start-btn:focus-visible { outline: none; }
+.start-btn:focus-visible .start-btn__body { outline: 4px solid rgba(160, 40, 60, 0.6); outline-offset: 4px; border-radius: 60px; }
+
+/* 눌림: 짧게 0.97 */
+.start-btn:active .start-btn__body,
+.start-btn.is-pressed .start-btn__body { transform: scale(var(--btn-press-scale)); transition-duration: 0.08s; }
+.start-btn.is-pressed { cursor: default; }
+
+/* =========================================================
+   동작 줄이기: 반복 모션 끔, 등장 모션 없이 최종 상태로 표시
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .subtitle, .title, .start-btn, .dudu__img { animation: none !important; }
+  .start-btn__body, .start-btn__img--hover { transition: none; }
+  .start-btn:hover .start-btn__body { transform: none; }
+}

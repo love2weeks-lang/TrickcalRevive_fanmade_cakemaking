@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>두두의 크리스마스 케이크 대작전! — 오프닝</title>
+
+  <link rel="preload" as="image" href="@오프닝/BG.png">
+  <link rel="preload" as="image" href="@오프닝/두두_일반_1.png">
+  <link rel="preload" as="image" href="@오프닝/두두_일반_2.png">
+  <link rel="preload" as="image" href="@오프닝/오프닝_01_자막.png">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/character.css">
+  <link rel="stylesheet" href="css/opening.css">
+  <link rel="stylesheet" href="css/loading.css">
+</head>
+<body>
+  <main class="viewport">
+    <div class="stage" id="stage">
+
+      <!-- 공통 배경 (고정) -->
+      <img class="bg" src="@오프닝/BG.png" alt="" width="1920" height="1080" draggable="false">
+
+      <!-- 캐릭터: CharacterAnimator 가 포즈별 프레임 이미지를 채움 -->
+      <div class="character" id="character" aria-hidden="true"></div>
+
+      <!-- 볼 잡기 영역 (Scene 01·02) -->
+      <div class="cheek-layer" id="cheekLayer"></div>
+
+      <!-- 대사창 + 선택 버튼 (캐릭터보다 앞) -->
+      <div class="dialogue-group" id="dialogueGroup">
+        <button type="button" class="dialogue img-btn" id="dialogueBox" aria-label="다음 대사">
+          <img id="dialogueImg" src="@오프닝/오프닝_01_자막.png" alt="" width="1498" height="352" draggable="false">
+        </button>
+
+        <button type="button" class="choice-btn img-btn" id="choiceBtn" hidden>
+          <img class="choice-btn__img choice-btn__img--default" id="choiceOff" src="@오프닝/BTN_OFF.png" alt="" width="340" height="87" draggable="false">
+          <img class="choice-btn__img choice-btn__img--hover" id="choiceOn" src="@오프닝/BTN_ON.png" alt="" width="340" height="87" draggable="false">
+        </button>
+      </div>
+
+      <!-- SKIP (모든 장면) -->
+      <button type="button" class="skip-btn img-btn" id="skipBtn" aria-label="오프닝 건너뛰기">
+        <img src="@오프닝/SKIP%20▶.png" alt="" width="133" height="61" draggable="false">
+      </button>
+
+    </div>
+  </main>
+
+  <script src="js/common/stage-fit.js"></script>
+  <script src="js/common/loading-screen.js"></script>
+  <script src="js/select/data.js"></script>  <!-- 다음 화면(사도 선택) 이미지 미리 받기용 -->
+  <script src="js/opening/data.js"></script>
+  <script src="js/opening/character-animator.js"></script>
+  <script src="js/opening/cheek-interaction.js"></script>
+  <script src="js/opening/opening-dialogue.js"></script>
+  <script src="js/opening/opening-scene.js"></script>
+  <script src="js/opening/opening-story.js"></script>
+</body>
+</html>

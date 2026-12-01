@@ -1,0 +1,60 @@
+/* =========================================================
+   캐릭터 공통 (오프닝 · 케이크 만들기 화면 공용) — 호흡 · 프레임 · 볼 잡기 영역
+   js/opening/character-animator.js, cheek-interaction.js 와 함께 사용
+   ========================================================= */
+:root {
+  /* 캐릭터 호흡 모션 (컨테이너 전체, 발밑 기준) */
+  --breath-duration: 1.6s;
+  --breath-rise: -2px;          /* translateY 최고점 */
+  --breath-scale-y: 1.008;      /* scaleY 최고점 */
+}
+
+/* ---------- 캐릭터 ----------
+   #character            : 장면 전환 페이드 (JS)
+   .character__breath    : 호흡 (여기서만 transform) — transform-origin 은 JS가 발밑 좌표로 지정
+   .character__frame     : 프레임 레이어 (여기서만 opacity) */
+.character__breath {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  will-change: transform;
+  animation: character-breath var(--breath-duration) ease-in-out infinite;
+}
+
+@keyframes character-breath {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50%      { transform: translateY(var(--breath-rise)) scaleY(var(--breath-scale-y)); }
+}
+
+.is-reacting .character__breath { animation-play-state: paused; }   /* 기쁨 리액션 동안 호흡 정지 */
+
+/* 위치·크기는 JS가 원본 그대로 지정 (하단 중앙 기준 + 프레임별 오프셋) */
+.character__frame {
+  position: absolute;
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* 보간 Idle 애니메이션 (애니메이션 WebP, assets/anim/*.webp) — 위치·크기는 JS가 지정 */
+.character__anim {
+  position: absolute;
+  opacity: 0;
+}
+
+/* ---------- 볼 잡기 영역 ---------- */
+.cheek-hit {
+  position: absolute;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;           /* 터치 드래그가 스크롤로 빠지지 않도록 */
+  pointer-events: none;
+}
+.cheek-layer.is-enabled .cheek-hit { pointer-events: auto; }
+.stage.is-grabbing,
+.stage.is-grabbing * { cursor: grabbing !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .character__breath { animation: none; }
+}
