@@ -10,6 +10,14 @@
 *.jpg
 *.jpeg
 
+# 원본 PNG — 게임은 같은 이름의 무손실 WebP(.webp)를 사용 (tools/convert_webp.py 로 생성)
+# PNG 는 이 컴퓨터에 원본으로 남겨 두고 배포에서만 제외
+@*/**/*.png
+
+# 더 이상 쓰지 않는 리소스 (배포 제외, 파일은 그대로 보관)
+@메인화면/
+@결과/*/점수발표_*
+
 # 애니메이션 생성 미리보기 (tools/pose_interpolate.py --preview)
 assets/anim/_preview/
 

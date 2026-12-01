@@ -89,20 +89,20 @@
     amelia: {
       name: '아멜리아',
       dir: '@결과/@아멜리아/',
-      miniature: { file: '아멜리아_미니어처.png', x: 323, y: 788, w: 129, h: 135 },   // 먹는 중 진행 바 위 (0% 위치)
+      miniature: { file: '아멜리아_미니어처.webp', x: 323, y: 788, w: 129, h: 135 },   // 먹는 중 진행 바 위 (0% 위치)
       /* 캐릭터 움직임: 이전 챕터와 같은 CharacterAnimator (호흡 + _1/_2 프레임 교대)
          anchor : 호흡·정렬 기준점 (발밑 하단 중앙)
          poses  : { 이름: [[_1 src, w, h, x, y], [_2 ...]] } — x, y 는 결과 화면 왼쪽 위 좌표
                   (_1 = 시안 측정값, _2 = _1 에 얼굴·몸을 맞춘 값) */
       anchor: { x: 1470, y: 1009 },
       poses: {
-        smug:   [[CHAR + '아멜리아_기쁨_1.png', 475, 860, 1219, 154], [CHAR + '아멜리아_기쁨_2.png', 466, 849, 1224, 159]],
-        happy:  [[CHAR + '아멜리아_행복_1.png', 482, 879, 1217, 146], [CHAR + '아멜리아_행복_2.png', 483, 881, 1216, 143]],
-        eating: [[CHAR + '아멜리아_냠냠_1.png', 488, 832, 1214, 169], [CHAR + '아멜리아_냠냠_2.png', 487, 845, 1212, 163]],
-        moved:  [[CHAR + '아멜리아_슬픔_1.png', 507, 829, 1203, 171], [CHAR + '아멜리아_슬픔_2.png', 508, 819, 1206, 180]],  // MAX: 감동의 눈물
+        smug:   [[CHAR + '아멜리아_기쁨_1.webp', 475, 860, 1219, 154], [CHAR + '아멜리아_기쁨_2.webp', 466, 849, 1224, 159]],
+        happy:  [[CHAR + '아멜리아_행복_1.webp', 482, 879, 1217, 146], [CHAR + '아멜리아_행복_2.webp', 483, 881, 1216, 143]],
+        eating: [[CHAR + '아멜리아_냠냠_1.webp', 488, 832, 1214, 169], [CHAR + '아멜리아_냠냠_2.webp', 487, 845, 1212, 163]],
+        moved:  [[CHAR + '아멜리아_슬픔_1.webp', 507, 829, 1203, 171], [CHAR + '아멜리아_슬픔_2.webp', 508, 819, 1206, 180]],  // MAX: 감동의 눈물
         /* 볼 늘리기 (한 장 고정): 케이크 화면(js/cake/apostles.js) 좌표를 결과 화면 위치로 +52, -8 이동한 값 */
-        cheekHolding: [['@생크림선택/아멜리아_볼_holding.png', 539, 832, 1192, 177]],
-        cheekAfter:   [['@생크림선택/아멜리아_볼_after.png',   511, 843, 1206, 153]]
+        cheekHolding: [['@생크림선택/아멜리아_볼_holding.webp', 539, 832, 1192, 177]],
+        cheekAfter:   [['@생크림선택/아멜리아_볼_after.webp',   511, 843, 1206, 153]]
       },
       /* 보간 Idle 애니메이션 (이전 챕터와 같은 방식: tools/pose_interpolate.py amelia_smug ... 출력값)
          _1 ↔ _2 사이를 광학 흐름으로 이어 1.8초 루프. 있으면 프레임 교대 대신 재생 (동작 줄이기 시 _1 한 장) */
@@ -112,15 +112,15 @@
         eating: { src: 'assets/anim/amelia_eating.webp', x: 1188, y: 139, w: 538, h: 581 },
         moved:  { src: 'assets/anim/amelia_moved.webp',  x: 1179, y: 147, w: 559, h: 573 }
       },
-      intro:  { dudu: 'normal', target: 'smug', duduBubble: '두두_말풍선_1.png', targetBubble: '아멜리아_말풍선_1.png' },
+      intro:  { dudu: 'normal', target: 'smug', duduBubble: '두두_말풍선_1.webp', targetBubble: '아멜리아_말풍선_1.webp' },
       eating: { dudu: 'eating', target: 'eating' },
       results: {
-        60:  { bubble: '아멜리아_말풍선_60점.png',  dudu: 'normal', target: 'smug' },
-        70:  { bubble: '아멜리아_말풍선_70점.png',  dudu: 'normal', target: 'smug' },
-        80:  { bubble: '아멜리아_말풍선_80점.png',  dudu: 'happy',  target: 'happy' },
-        90:  { bubble: '아멜리아_말풍선_90점.png',  dudu: 'happy',  target: 'happy' },
-        100: { bubble: '아멜리아_말풍선_100점.png', dudu: 'joy',    target: 'happy', hearts: true },
-        MAX: { bubble: '아멜리아_말풍선_max.png',   dudu: 'joy',    target: 'moved', hearts: true }
+        60:  { bubble: '아멜리아_말풍선_60점.webp',  dudu: 'normal', target: 'smug' },
+        70:  { bubble: '아멜리아_말풍선_70점.webp',  dudu: 'normal', target: 'smug' },
+        80:  { bubble: '아멜리아_말풍선_80점.webp',  dudu: 'happy',  target: 'happy' },
+        90:  { bubble: '아멜리아_말풍선_90점.webp',  dudu: 'happy',  target: 'happy' },
+        100: { bubble: '아멜리아_말풍선_100점.webp', dudu: 'joy',    target: 'happy', hearts: true },
+        MAX: { bubble: '아멜리아_말풍선_max.webp',   dudu: 'joy',    target: 'moved', hearts: true }
       },
       cheek: { area: { cx: 1344, cy: 420, rx: 66, ry: 58 } },   // 볼 잡기 영역 (화면 왼쪽 볼)
       /* 하트 (100 · MAX): 사도 머리 근처, 중심 좌표·크기 */
@@ -134,24 +134,24 @@
     sylvia: {
       name: '실비아',
       dir: '@결과/@실비아/',
-      miniature: { file: '실비아_미니어처.png', x: 323, y: 780, w: 137, h: 140 },
+      miniature: { file: '실비아_미니어처.webp', x: 323, y: 780, w: 137, h: 140 },
       targetBubbleBox: { x: 1470, y: 82, w: 411, h: 241 },     // 말풍선 위치가 아멜리아와 다름 (결과_실비아_*.jpg)
       /* 이 폴더에 없는 공통 파일은 아멜리아 폴더의 것을 사용 (같은 이미지) */
       files: {
-        barTrack: '@결과/@아멜리아/로딩바_기본.png',
-        barFill: '@결과/@아멜리아/로딩바_fill.png',
-        eatingText: '@결과/@아멜리아/케이크 심사 중_.png'
+        barTrack: '@결과/@아멜리아/로딩바_기본.webp',
+        barFill: '@결과/@아멜리아/로딩바_fill.webp',
+        eatingText: '@결과/@아멜리아/케이크 심사 중_.webp'
       },
       /* 케이크 화면 기본_1 (1085,144) → 결과 화면 (1094,152) : +9, +8 */
       anchor: { x: 1446, y: 929 },
       poses: {
-        basic:     [[CHAR + '실비아_기본_1.png', 705, 777, 1094, 152], [CHAR + '실비아_기본_2.png', 649, 785, 1118, 146]],  // 도입 · 70
-        eating:    [[CHAR + '실비아_냠냠_1.png', 651, 797, 1120, 143], [CHAR + '실비아_냠냠_2.png', 710, 790, 1092, 148]],
-        surprised: [[CHAR + '실비아_놀람_1.png', 650, 791, 1121, 146], [CHAR + '실비아_놀람_2.png', 708, 781, 1096, 153]],  // 60
-        joy:       [[CHAR + '실비아_기쁨_1.png', 662, 788, 1114, 148], [CHAR + '실비아_기쁨_2.png', 704, 785, 1093, 149]],  // 80 · 90
-        happy:     [[CHAR + '실비아_행복_1.png', 653, 784, 1118, 149], [CHAR + '실비아_행복_2.png', 704, 777, 1094, 153]],  // 100 · MAX
-        cheekHolding: [[CHAR + '실비아_볼_holding.png', 653, 787, 1109, 144]],
-        cheekAfter:   [[CHAR + '실비아_볼_after.png',   676, 794, 1109, 136]]
+        basic:     [[CHAR + '실비아_기본_1.webp', 705, 777, 1094, 152], [CHAR + '실비아_기본_2.webp', 649, 785, 1118, 146]],  // 도입 · 70
+        eating:    [[CHAR + '실비아_냠냠_1.webp', 651, 797, 1120, 143], [CHAR + '실비아_냠냠_2.webp', 710, 790, 1092, 148]],
+        surprised: [[CHAR + '실비아_놀람_1.webp', 650, 791, 1121, 146], [CHAR + '실비아_놀람_2.webp', 708, 781, 1096, 153]],  // 60
+        joy:       [[CHAR + '실비아_기쁨_1.webp', 662, 788, 1114, 148], [CHAR + '실비아_기쁨_2.webp', 704, 785, 1093, 149]],  // 80 · 90
+        happy:     [[CHAR + '실비아_행복_1.webp', 653, 784, 1118, 149], [CHAR + '실비아_행복_2.webp', 704, 777, 1094, 153]],  // 100 · MAX
+        cheekHolding: [[CHAR + '실비아_볼_holding.webp', 653, 787, 1109, 144]],
+        cheekAfter:   [[CHAR + '실비아_볼_after.webp',   676, 794, 1109, 136]]
       },
       anims: {
         /* 아래를 자르지 않음: 꼬리가 탁자 오른쪽 바깥(x≈1650~1800, y≈880 까지)으로 보임 */
@@ -161,15 +161,15 @@
         joy:       { src: 'assets/anim/sylvia_joy.webp',       x: 1069, y: 124, w: 752, h: 836 },
         happy:     { src: 'assets/anim/sylvia_happy.webp',     x: 1070, y: 125, w: 752, h: 832 }
       },
-      intro:  { dudu: 'normal', target: 'basic', duduBubble: '두두_말풍선_1.png', targetBubble: '실비아_말풍선_01.png' },
+      intro:  { dudu: 'normal', target: 'basic', duduBubble: '두두_말풍선_1.webp', targetBubble: '실비아_말풍선_01.webp' },
       eating: { dudu: 'eating', target: 'eating' },
       results: {
-        60:  { bubble: '실비아_말풍선_60점.png',  dudu: 'sad',    target: 'surprised' },
-        70:  { bubble: '실비아_말풍선_70점.png',  dudu: 'normal', target: 'basic' },
-        80:  { bubble: '실비아_말풍선_80점.png',  dudu: 'happy',  target: 'joy' },
-        90:  { bubble: '실비아_말풍선_90점.png',  dudu: 'happy',  target: 'joy' },
-        100: { bubble: '실비아_말풍선_100점.png', dudu: 'joy',    target: 'happy', hearts: true },
-        MAX: { bubble: '실비아_말풍선_MAX.png',   dudu: 'joy',    target: 'happy', hearts: true }
+        60:  { bubble: '실비아_말풍선_60점.webp',  dudu: 'sad',    target: 'surprised' },
+        70:  { bubble: '실비아_말풍선_70점.webp',  dudu: 'normal', target: 'basic' },
+        80:  { bubble: '실비아_말풍선_80점.webp',  dudu: 'happy',  target: 'joy' },
+        90:  { bubble: '실비아_말풍선_90점.webp',  dudu: 'happy',  target: 'joy' },
+        100: { bubble: '실비아_말풍선_100점.webp', dudu: 'joy',    target: 'happy', hearts: true },
+        MAX: { bubble: '실비아_말풍선_MAX.webp',   dudu: 'joy',    target: 'happy', hearts: true }
       },
       cheek: { area: { cx: 1314, cy: 523, rx: 60, ry: 56 } },   // 케이크 화면 볼 영역 +9, +8
       hearts: [
@@ -182,22 +182,22 @@
     daya: {
       name: '다야',
       dir: '@결과/@다야/',
-      miniature: { file: '다야_미니어처.png', x: 302, y: 752, w: 154, h: 169 },
+      miniature: { file: '다야_미니어처.webp', x: 302, y: 752, w: 154, h: 169 },
       targetBubbleBox: { x: 1490, y: 67, w: 410, h: 241 },
-      files: { table: '@결과/@아멜리아/탁자.png' },             // 이 폴더에 없는 공통 파일
+      files: { table: '@결과/@아멜리아/탁자.webp' },             // 이 폴더에 없는 공통 파일
       /* 원본 리소스보다 scale(1.05) 크게: 포즈 좌표는 케이크 화면(원본 크기) 기준으로 적고,
          사도 레이어 전체를 이 transform 으로 키워 결과 화면 위치에 놓음 (시안 측정: 냠냠_1 오차 4 이내)
          결과 좌표 = 1.05 × 원본 좌표 + (-38.9, -34.35) */
       layerTransform: 'matrix(1.05, 0, 0, 1.05, -38.9, -34.35)',
       anchor: { x: 1362, y: 903 },              // 기본_1 하단 중앙 (원본 좌표)
       poses: {
-        basic:  [[CHAR + '다야_기본_1.png', 849, 696, 938, 207], [CHAR + '다야_기본_2.png', 865, 693, 937, 207]],   // 도입 · 70
-        eating: [[CHAR + '다야_냠냠_1.png', 741, 698, 989, 207], [CHAR + '다야_냠냠_2.png', 790, 690, 954, 206]],
-        sad:    [[CHAR + '다야_슬픔_1.png', 824, 701, 940, 205], [CHAR + '다야_슬픔_2.png', 841, 695, 940, 202]],   // 60
-        joy:    [[CHAR + '다야_기쁨_1.png', 801, 724, 960, 193], [CHAR + '다야_기쁨_2.png', 843, 722, 955, 185]],   // 80 · 90
-        happy:  [[CHAR + '다야_행복_2.png', 840, 690, 941, 210], [CHAR + '다야_행복_1.png', 815, 698, 943, 213]],   // 100 · MAX (시안은 _2)
-        cheekHolding: [[CHAR + '다야_볼_holding.png', 708, 705, 1072, 198]],     // 케이크 화면 값 그대로
-        cheekAfter:   [[CHAR + '다야_볼_after.png',   674, 699, 1094, 204]]
+        basic:  [[CHAR + '다야_기본_1.webp', 849, 696, 938, 207], [CHAR + '다야_기본_2.webp', 865, 693, 937, 207]],   // 도입 · 70
+        eating: [[CHAR + '다야_냠냠_1.webp', 741, 698, 989, 207], [CHAR + '다야_냠냠_2.webp', 790, 690, 954, 206]],
+        sad:    [[CHAR + '다야_슬픔_1.webp', 824, 701, 940, 205], [CHAR + '다야_슬픔_2.webp', 841, 695, 940, 202]],   // 60
+        joy:    [[CHAR + '다야_기쁨_1.webp', 801, 724, 960, 193], [CHAR + '다야_기쁨_2.webp', 843, 722, 955, 185]],   // 80 · 90
+        happy:  [[CHAR + '다야_행복_2.webp', 840, 690, 941, 210], [CHAR + '다야_행복_1.webp', 815, 698, 943, 213]],   // 100 · MAX (시안은 _2)
+        cheekHolding: [[CHAR + '다야_볼_holding.webp', 708, 705, 1072, 198]],     // 케이크 화면 값 그대로
+        cheekAfter:   [[CHAR + '다야_볼_after.webp',   674, 699, 1094, 204]]
       },
       anims: {
         basic:  { src: 'assets/anim/daya_basic.webp',  x: 913, y: 183, w: 913, h: 744 },
@@ -206,15 +206,15 @@
         joy:    { src: 'assets/anim/daya_joy.webp',    x: 931, y: 161, w: 891, h: 780 },
         happy:  { src: 'assets/anim/daya_happy.webp',  x: 917, y: 186, w: 888, h: 749 }
       },
-      intro:  { dudu: 'joy', target: 'basic', duduBubble: '두두_말풍선_1.png', targetBubble: '다야_말풍선_01.png' },
+      intro:  { dudu: 'joy', target: 'basic', duduBubble: '두두_말풍선_1.webp', targetBubble: '다야_말풍선_01.webp' },
       eating: { dudu: 'eating', target: 'eating' },
       results: {
-        60:  { bubble: '다야_말풍선_60.png',  dudu: 'sad',    target: 'sad' },
-        70:  { bubble: '다야_말풍선_70.png',  dudu: 'normal', target: 'basic' },
-        80:  { bubble: '다야_말풍선_80.png',  dudu: 'happy',  target: 'joy' },
-        90:  { bubble: '다야_말풍선_90.png',  dudu: 'happy',  target: 'joy' },
-        100: { bubble: '다야_말풍선_100.png', dudu: 'joy',    target: 'happy', hearts: true },
-        MAX: { bubble: '다야_말풍선_MAX.png', dudu: 'joy',    target: 'happy', hearts: true }
+        60:  { bubble: '다야_말풍선_60.webp',  dudu: 'sad',    target: 'sad' },
+        70:  { bubble: '다야_말풍선_70.webp',  dudu: 'normal', target: 'basic' },
+        80:  { bubble: '다야_말풍선_80.webp',  dudu: 'happy',  target: 'joy' },
+        90:  { bubble: '다야_말풍선_90.webp',  dudu: 'happy',  target: 'joy' },
+        100: { bubble: '다야_말풍선_100.webp', dudu: 'joy',    target: 'happy', hearts: true },
+        MAX: { bubble: '다야_말풍선_MAX.webp', dudu: 'joy',    target: 'happy', hearts: true }
       },
       cheek: { area: { cx: 1332, cy: 421, rx: 65, ry: 59 } },   // 케이크 화면 볼 영역 × 1.05 이동 (화면 좌표)
       hearts: [
@@ -227,22 +227,22 @@
     seline: {
       name: '셀리네',
       dir: '@결과/@셀리네/',
-      miniature: { file: '셀리네_미니어처.png', x: 311, y: 752, w: 145, h: 167 },
+      miniature: { file: '셀리네_미니어처.webp', x: 311, y: 752, w: 145, h: 167 },
       targetBubbleBox: { x: 1470, y: 62, w: 411, h: 241 },
-      files: { bg: '@결과/@아멜리아/BG.png', table: '@결과/@아멜리아/탁자.png' },   // 이 폴더에 없는 공통 파일
+      files: { bg: '@결과/@아멜리아/BG.webp', table: '@결과/@아멜리아/탁자.webp' },   // 이 폴더에 없는 공통 파일
       /* 시안의 셀리네는 원본 리소스의 1.09배 (냠냠_1 오차 9 이내로 측정). 다야와 같은 방식:
          포즈 좌표는 케이크 화면(원본 크기) 기준, 레이어 전체를 이 transform 으로 키워 배치
          결과 좌표 = 1.09 × 원본 좌표 + (-96.77, -75.86) */
       layerTransform: 'matrix(1.09, 0, 0, 1.09, -96.77, -75.86)',
       anchor: { x: 1456, y: 961 },              // 기본_1 하단 중앙 (원본 좌표)
       poses: {
-        basic:  [[CHAR + '셀리네_기본_1.png', 607, 807, 1153, 154], [CHAR + '셀리네_기본_2.png', 617, 775, 1148, 155]],   // 도입 · 70
-        eating: [[CHAR + '셀리네_냠냠_1.png', 604, 823, 1153, 144], [CHAR + '셀리네_냠냠_2.png', 621, 807, 1144, 145]],
-        angry:  [[CHAR + '셀리네_분노_1.png', 597, 779, 1163, 158], [CHAR + '셀리네_분노_2.png', 598, 784, 1162, 154]],   // 60
-        joy:    [[CHAR + '셀리네_기쁨_1.png', 606, 790, 1156, 159], [CHAR + '셀리네_기쁨_2.png', 616, 777, 1150, 158]],   // 80 · 90
-        happy:  [[CHAR + '셀리네_행복_1.png', 609, 814, 1153, 149], [CHAR + '셀리네_행복_2.png', 615, 815, 1152, 146]],   // 100 · MAX
-        cheekHolding: [[CHAR + '셀리네_볼_holding.png', 622, 791, 1139, 166]],    // 케이크 화면 값 그대로
-        cheekAfter:   [[CHAR + '셀리네_볼_after.png',   603, 795, 1128, 164]]
+        basic:  [[CHAR + '셀리네_기본_1.webp', 607, 807, 1153, 154], [CHAR + '셀리네_기본_2.webp', 617, 775, 1148, 155]],   // 도입 · 70
+        eating: [[CHAR + '셀리네_냠냠_1.webp', 604, 823, 1153, 144], [CHAR + '셀리네_냠냠_2.webp', 621, 807, 1144, 145]],
+        angry:  [[CHAR + '셀리네_분노_1.webp', 597, 779, 1163, 158], [CHAR + '셀리네_분노_2.webp', 598, 784, 1162, 154]],   // 60
+        joy:    [[CHAR + '셀리네_기쁨_1.webp', 606, 790, 1156, 159], [CHAR + '셀리네_기쁨_2.webp', 616, 777, 1150, 158]],   // 80 · 90
+        happy:  [[CHAR + '셀리네_행복_1.webp', 609, 814, 1153, 149], [CHAR + '셀리네_행복_2.webp', 615, 815, 1152, 146]],   // 100 · MAX
+        cheekHolding: [[CHAR + '셀리네_볼_holding.webp', 622, 791, 1139, 166]],    // 케이크 화면 값 그대로
+        cheekAfter:   [[CHAR + '셀리네_볼_after.webp',   603, 795, 1128, 164]]
       },
       anims: {
         basic:  { src: 'assets/anim/seline_basic.webp',  x: 1124, y: 130, w: 665, h: 855 },
@@ -251,15 +251,15 @@
         joy:    { src: 'assets/anim/seline_joy.webp',    x: 1126, y: 134, w: 664, h: 839 },
         happy:  { src: 'assets/anim/seline_happy.webp',  x: 1128, y: 122, w: 663, h: 865 }
       },
-      intro:  { dudu: 'normal', target: 'basic', duduBubble: '두두_말풍선_1.png', targetBubble: '셀리네_말풍선_01.png' },
+      intro:  { dudu: 'normal', target: 'basic', duduBubble: '두두_말풍선_1.webp', targetBubble: '셀리네_말풍선_01.webp' },
       eating: { dudu: 'eating', target: 'eating' },
       results: {
-        60:  { bubble: '셀리네_말풍선_60점.png',  dudu: 'sad',    target: 'angry' },
-        70:  { bubble: '셀리네_말풍선_70점.png',  dudu: 'normal', target: 'basic' },
-        80:  { bubble: '셀리네_말풍선_80점.png',  dudu: 'happy',  target: 'joy' },
-        90:  { bubble: '셀리네_말풍선_90점.png',  dudu: 'happy',  target: 'joy' },
-        100: { bubble: '셀리네_말풍선_100점.png', dudu: 'joy',    target: 'happy', hearts: true },
-        MAX: { bubble: '셀리네_말풍선_MAX.png',   dudu: 'joy',    target: 'happy', hearts: true }
+        60:  { bubble: '셀리네_말풍선_60점.webp',  dudu: 'sad',    target: 'angry' },
+        70:  { bubble: '셀리네_말풍선_70점.webp',  dudu: 'normal', target: 'basic' },
+        80:  { bubble: '셀리네_말풍선_80점.webp',  dudu: 'happy',  target: 'joy' },
+        90:  { bubble: '셀리네_말풍선_90점.webp',  dudu: 'happy',  target: 'joy' },
+        100: { bubble: '셀리네_말풍선_100점.webp', dudu: 'joy',    target: 'happy', hearts: true },
+        MAX: { bubble: '셀리네_말풍선_MAX.webp',   dudu: 'joy',    target: 'happy', hearts: true }
       },
       cheek: { area: { cx: 1305, cy: 444, rx: 68, ry: 63 } },   // 케이크 화면 볼 영역 × 1.09 이동 (화면 좌표)
       hearts: [
@@ -272,19 +272,19 @@
     butter: {
       name: '버터',
       dir: '@결과/@버터/',
-      miniature: { file: '버터_미니어처.png', x: 317, y: 753, w: 132, h: 153 },
+      miniature: { file: '버터_미니어처.webp', x: 317, y: 753, w: 132, h: 153 },
       targetBubbleBox: { x: 1474, y: 77, w: 410, h: 241 },
-      files: { table: '@결과/@아멜리아/탁자.png' },           // 이 폴더에 없는 공통 파일
+      files: { table: '@결과/@아멜리아/탁자.webp' },           // 이 폴더에 없는 공통 파일
       /* 원본 크기(1.0) 그대로. 케이크 화면 기본_1 (1118,194) → 결과 화면 (1131,197) : +13, +3 */
       anchor: { x: 1393, y: 934 },              // 기본_1 하단 중앙
       poses: {
-        basic:  [[CHAR + '버터_기본_1.png', 524, 737, 1131, 197], [CHAR + '버터_기본_2.png', 600, 740, 1083, 195]],   // 도입 · 70
-        eating: [[CHAR + '버터_냠냠_1.png', 573, 734, 1106, 198], [CHAR + '버터_냠냠_2.png', 588, 752, 1107, 193]],
-        sad:    [[CHAR + '버터_슬픔_1.png', 523, 738, 1156, 240], [CHAR + '버터_슬픔_2.png', 573, 743, 1131, 236]],   // 60
-        joy:    [[CHAR + '버터_기쁨_1.png', 572, 738, 1119, 196], [CHAR + '버터_기쁨_2.png', 617, 747, 1078, 194]],   // 80 · 90
-        happy:  [[CHAR + '버터_행복_2.png', 618, 753, 1084, 187], [CHAR + '버터_행복_1.png', 594, 769, 1130, 174]],   // 100 · MAX (시안은 _2)
-        cheekHolding: [[CHAR + '버터_볼_holding.png', 564, 749, 1108, 187]],     // 케이크 화면 값 +13, +3
-        cheekAfter:   [[CHAR + '버터_볼_after.png',   582, 735, 1089, 201]]
+        basic:  [[CHAR + '버터_기본_1.webp', 524, 737, 1131, 197], [CHAR + '버터_기본_2.webp', 600, 740, 1083, 195]],   // 도입 · 70
+        eating: [[CHAR + '버터_냠냠_1.webp', 573, 734, 1106, 198], [CHAR + '버터_냠냠_2.webp', 588, 752, 1107, 193]],
+        sad:    [[CHAR + '버터_슬픔_1.webp', 523, 738, 1156, 240], [CHAR + '버터_슬픔_2.webp', 573, 743, 1131, 236]],   // 60
+        joy:    [[CHAR + '버터_기쁨_1.webp', 572, 738, 1119, 196], [CHAR + '버터_기쁨_2.webp', 617, 747, 1078, 194]],   // 80 · 90
+        happy:  [[CHAR + '버터_행복_2.webp', 618, 753, 1084, 187], [CHAR + '버터_행복_1.webp', 594, 769, 1130, 174]],   // 100 · MAX (시안은 _2)
+        cheekHolding: [[CHAR + '버터_볼_holding.webp', 564, 749, 1108, 187]],     // 케이크 화면 값 +13, +3
+        cheekAfter:   [[CHAR + '버터_볼_after.webp',   582, 735, 1089, 201]]
       },
       anims: {
         basic:  { src: 'assets/anim/butter_basic.webp',  x: 1059, y: 171, w: 648, h: 788 },
@@ -293,15 +293,15 @@
         joy:    { src: 'assets/anim/butter_joy.webp',    x: 1054, y: 170, w: 665, h: 795 },
         happy:  { src: 'assets/anim/butter_happy.webp',  x: 1060, y: 150, w: 688, h: 817 }
       },
-      intro:  { dudu: 'normal', target: 'basic', duduBubble: '두두_말풍선_1.png', targetBubble: '버터_말풍선_01.png' },
+      intro:  { dudu: 'normal', target: 'basic', duduBubble: '두두_말풍선_1.webp', targetBubble: '버터_말풍선_01.webp' },
       eating: { dudu: 'eating', target: 'eating' },
       results: {
-        60:  { bubble: '버터_말풍선_60.png',  dudu: 'sad',    target: 'sad' },
-        70:  { bubble: '버터_말풍선_70.png',  dudu: 'normal', target: 'basic' },
-        80:  { bubble: '버터_말풍선_80.png',  dudu: 'happy',  target: 'joy' },
-        90:  { bubble: '버터_말풍선_90.png',  dudu: 'happy',  target: 'joy' },
-        100: { bubble: '버터_말풍선_100.png', dudu: 'joy',    target: 'happy', hearts: true },
-        MAX: { bubble: '버터_말풍선_MAX.png', dudu: 'joy',    target: 'happy', hearts: true }
+        60:  { bubble: '버터_말풍선_60.webp',  dudu: 'sad',    target: 'sad' },
+        70:  { bubble: '버터_말풍선_70.webp',  dudu: 'normal', target: 'basic' },
+        80:  { bubble: '버터_말풍선_80.webp',  dudu: 'happy',  target: 'joy' },
+        90:  { bubble: '버터_말풍선_90.webp',  dudu: 'happy',  target: 'joy' },
+        100: { bubble: '버터_말풍선_100.webp', dudu: 'joy',    target: 'happy', hearts: true },
+        MAX: { bubble: '버터_말풍선_MAX.webp', dudu: 'joy',    target: 'happy', hearts: true }
       },
       cheek: { area: { cx: 1298, cy: 422, rx: 68, ry: 60 } },   // 케이크 화면 볼 영역 +13, +3
       hearts: [
@@ -314,12 +314,12 @@
 
   /* 사도 폴더의 공통 파일 이름 */
   Result.FILES = {
-    bg: 'BG.png', eatingBg: '냠냠.png', table: '탁자.png', heart: '하트.png',
-    retryOff: '다시하기BTN_OFF.png', retryOn: '다시하기BTN_ON.png',
-    cardOff: '카드저장BTN_OFF.png', cardOn: '카드저장BTN_ON.png',
-    barTrack: '로딩바_기본.png', barFill: '로딩바_fill.png', eatingText: '케이크 심사 중_.png',
-    scoreHeart: '결과발표_하트.png',
-    scoreNumbers: { 60: '60.png', 70: '70.png', 80: '80.png', 90: '90.png', 100: '100.png', MAX: 'MAX.png' }
+    bg: 'BG.webp', eatingBg: '냠냠.webp', table: '탁자.webp', heart: '하트.webp',
+    retryOff: '다시하기BTN_OFF.webp', retryOn: '다시하기BTN_ON.webp',
+    cardOff: '카드저장BTN_OFF.webp', cardOn: '카드저장BTN_ON.webp',
+    barTrack: '로딩바_기본.webp', barFill: '로딩바_fill.webp', eatingText: '케이크 심사 중_.webp',
+    scoreHeart: '결과발표_하트.webp',
+    scoreNumbers: { 60: '60.webp', 70: '70.webp', 80: '80.webp', 90: '90.webp', 100: '100.webp', MAX: 'MAX.webp' }
   };
 
   /* 사도 폴더 기준 파일 경로 (ch.files 에 따로 적은 공통 파일이 있으면 그 경로) */
@@ -387,11 +387,22 @@
     return urls;
   };
 
-  /* 결과 화면에서 쓰는 모든 이미지 (미리 로딩용) */
-  Result.imageUrls = function (ch, key) {
-    var urls = ['bg', 'eatingBg', 'table', 'retryOff', 'retryOn', 'barTrack', 'barFill', 'eatingText']
+  /* 단계별 로딩 (캐릭터 포즈는 CharacterAnimator.prepare 가 필요한 포즈만 따로 준비)
+     introUrls : 첫 화면(도입)에 바로 보이는 것 → 이것만 받고 시작
+     laterUrls : 먹는 중 · 점수 발표 화면 → 도입을 보는 동안 뒤에서 */
+  Result.introUrls = function (ch) {
+    return ['bg', 'table'].map(function (k) { return Result.file(ch, k); })
+      .concat(ch.dir + ch.intro.duduBubble, ch.dir + ch.intro.targetBubble);
+  };
+  Result.laterUrls = function (ch, key) {
+    var urls = ['eatingBg', 'retryOff', 'retryOn', 'barTrack', 'barFill', 'eatingText']
       .map(function (k) { return Result.file(ch, k); });
-    urls.push(ch.dir + ch.intro.duduBubble, ch.dir + ch.intro.targetBubble, ch.dir + ch.miniature.file);
-    return urls.concat(Result.scoreUrls(ch, key), poseUrls(Result.duduPoses()), poseUrls(Result.targetPoses(ch)));
+    urls.push(ch.dir + ch.miniature.file);
+    return urls.concat(Result.scoreUrls(ch, key));
+  };
+
+  /* 결과 화면에서 쓸 수 있는 모든 이미지 (참고·점검용. 실제 로딩은 단계별) */
+  Result.imageUrls = function (ch, key) {
+    return Result.introUrls(ch).concat(Result.laterUrls(ch, key), poseUrls(Result.duduPoses()), poseUrls(Result.targetPoses(ch)));
   };
 })(window);

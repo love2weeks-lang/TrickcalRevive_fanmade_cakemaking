@@ -18,12 +18,12 @@
     var base = v.frames[0];
     var anchor = { x: base[2] + base[0] / 2, y: base[3] + base[1] };   // 기본_1 하단 중앙 = 호흡 기준점
     function frame(suffix, r, dir) {
-      return { src: (dir || DIR) + file + '_' + suffix + '.png', w: r[0], h: r[1],
+      return { src: (dir || DIR) + file + '_' + suffix + '.webp', w: r[0], h: r[1],
                dx: r[2] + r[0] / 2 - anchor.x, dy: r[3] + r[1] - anchor.y };
     }
     return {
       anchor: anchor,
-      bubble: DIR + bubbleFile + '.png',
+      bubble: DIR + bubbleFile + '.webp',
       cheekArea: v.cheek,
       poses: {
         idle: {

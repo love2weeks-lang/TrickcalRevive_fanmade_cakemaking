@@ -54,7 +54,7 @@
 
   Opening.characterPoses = {
     normal: {
-      frames: [frame('두두_일반_1.png', 874, 787,   6.5,   0), frame('두두_일반_2.png', 898, 795,   0,   0)],
+      frames: [frame('두두_일반_1.webp', 874, 787,   6.5,   0), frame('두두_일반_2.webp', 898, 795,   0,   0)],
       motion: { fade: 70 },                     // 머리 위치 차이 약 11px (보간 애니메이션이 없을 때만 사용)
       /* 보간 Idle 애니메이션 (tools/pose_interpolate.py 로 생성, 1.8초·30fps 무한 루프)
          x, y, w, h = 캔버스 배치 (생성기가 출력한 값 그대로) */
@@ -62,25 +62,25 @@
       cheekArea: { cx: 765, cy: 482, rx: 84, ry: 80 }
     },
     eating: {
-      frames: [frame('두두_냠냠_1.png', 887, 775,   6,    -6), frame('두두_냠냠_2.png', 883, 777,   3.5, -7)],
+      frames: [frame('두두_냠냠_1.webp', 887, 775,   6,    -6), frame('두두_냠냠_2.webp', 883, 777,   3.5, -7)],
       motion: { fade: 70 },                     // 약 12px
       anim: { src: 'assets/anim/eating.webp', x: 496, y: 128, w: 936, h: 826 },
       cheekArea: { cx: 765, cy: 470, rx: 84, ry: 78 }
     },
     sad: {
-      frames: [frame('두두_슬픔_1.png', 873, 763,   1.5, -19), frame('두두_슬픔_2.png', 928, 767,  27, -18)],
+      frames: [frame('두두_슬픔_1.webp', 873, 763,   1.5, -19), frame('두두_슬픔_2.webp', 928, 767,  27, -18)],
       motion: { fade: 70 },                     // 약 11px
       anim: { src: 'assets/anim/sad.webp', x: 497, y: 127, w: 976, h: 815 },
       cheekArea: { cx: 765, cy: 468, rx: 84, ry: 78 }
     },
     happy: {
-      frames: [frame('두두_행복_1.png', 899, 752, -32.5, -34), frame('두두_행복_2.png', 896, 745, -34, -35)],
+      frames: [frame('두두_행복_1.webp', 899, 752, -32.5, -34), frame('두두_행복_2.webp', 896, 745, -34, -35)],
       motion: { fade: 100 },
       anim: { src: 'assets/anim/happy.webp', x: 452, y: 126, w: 947, h: 800 },
       cheekArea: { cx: 750, cy: 448, rx: 84, ry: 78 }
     },
     joy: {
-      frames: [frame('두두_기쁨_1.png', 863, 747,  -1.5, -23), frame('두두_기쁨_2.png', 869, 748,   1.5, -23)],
+      frames: [frame('두두_기쁨_1.webp', 863, 747,  -1.5, -23), frame('두두_기쁨_2.webp', 869, 748,   1.5, -23)],
       motion: { fade: 80 },                     // 약 7px
       anim: { src: 'assets/anim/joy.webp', x: 501, y: 141, w: 917, h: 796 },
       cheekArea: { cx: 770, cy: 480, rx: 84, ry: 78 }
@@ -90,11 +90,11 @@
        Holding: 발 기준 / After: 웅크린 자세라 얼굴(후드) 기준
        motion.still : 프레임 교체 없이 이 프레임 하나만 표시 (0 = _1, 1 = _2) */
     cheekHolding: {
-      frames: [frame('두두_볼_holding_1.png', 848, 787, -2,  2), frame('두두_볼_holding_2.png', 845, 782, -3, 0)],
+      frames: [frame('두두_볼_holding_1.webp', 848, 787, -2,  2), frame('두두_볼_holding_2.webp', 845, 782, -3, 0)],
       motion: { still: 0 }                      // 볼을 잡아 늘린 동안: holding_1 한 장
     },
     cheekAfter: {
-      frames: [frame('두두_볼_after_1.png', 993, 774, 29.5, -7), frame('두두_볼_after_2.png', 922, 771, -5, -7)],
+      frames: [frame('두두_볼_after_1.webp', 993, 774, 29.5, -7), frame('두두_볼_after_2.webp', 922, 771, -5, -7)],
       motion: { still: 0 }                      // 볼을 튕긴 직후: after_1 한 장
     }
   };
@@ -118,18 +118,21 @@
                 'end'    → 대사창 클릭 시 오프닝 종료
      cheek    : 볼 인터랙션 활성 여부 (영역은 포즈의 cheekArea) */
   Opening.openingScenes = [
-    { id: 1, pose: 'normal', dialogue: DIR + '오프닝_01_자막.png', advance: 'click',  cheek: true },
-    { id: 2, pose: 'normal', dialogue: DIR + '오프닝_02_자막.png', advance: 'click',  cheek: true },
-    { id: 3, pose: 'eating', dialogue: DIR + '오프닝_03_자막.png', advance: 'click',  cheek: true },
-    { id: 4, pose: 'sad',    dialogue: DIR + '오프닝_04_자막.png', advance: 'click',  cheek: true },
-    { id: 5, pose: 'happy',  dialogue: DIR + '오프닝_05_자막.png', advance: 'choice', cheek: true,
-      choice: { off: DIR + 'BTN_OFF.png', on: DIR + 'BTN_ON.png', label: '다…당연하지!' } },
-    { id: 6, pose: 'joy',    dialogue: DIR + '오프닝_06_자막.png', advance: 'end',    cheek: true }
+    { id: 1, pose: 'normal', dialogue: DIR + '오프닝_01_자막.webp', advance: 'click',  cheek: true },
+    { id: 2, pose: 'normal', dialogue: DIR + '오프닝_02_자막.webp', advance: 'click',  cheek: true },
+    { id: 3, pose: 'eating', dialogue: DIR + '오프닝_03_자막.webp', advance: 'click',  cheek: true },
+    { id: 4, pose: 'sad',    dialogue: DIR + '오프닝_04_자막.webp', advance: 'click',  cheek: true },
+    { id: 5, pose: 'happy',  dialogue: DIR + '오프닝_05_자막.webp', advance: 'choice', cheek: true,
+      choice: { off: DIR + 'BTN_OFF.webp', on: DIR + 'BTN_ON.webp', label: '다…당연하지!' } },
+    { id: 6, pose: 'joy',    dialogue: DIR + '오프닝_06_자막.webp', advance: 'end',    cheek: true }
   ];
 
-  /* 미리 불러올 모든 이미지 */
+  /* 첫 화면에 바로 필요한 공통 이미지 (나머지는 opening-story.js 가 장면 순서대로 로딩) */
+  Opening.ASSETS = { bg: DIR + 'BG.webp', skip: DIR + 'SKIP ▶.webp' };
+
+  /* 오프닝에서 쓸 수 있는 모든 이미지 목록 (참고·점검용. 실제 로딩은 단계별) */
   Opening.allImageUrls = function () {
-    var urls = [DIR + 'BG.png', DIR + 'SKIP ▶.png', DIR + 'BTN_OFF.png', DIR + 'BTN_ON.png'];
+    var urls = [DIR + 'BG.webp', DIR + 'SKIP ▶.webp', DIR + 'BTN_OFF.webp', DIR + 'BTN_ON.webp'];
     Object.keys(Opening.characterPoses).forEach(function (k) {
       var p = Opening.characterPoses[k];
       p.frames.forEach(function (f) { urls.push(f.src); });

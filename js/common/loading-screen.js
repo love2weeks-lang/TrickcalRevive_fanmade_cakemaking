@@ -65,14 +65,14 @@
     root.setAttribute('aria-valuemax', '100');
     var canvas = el('div', 'loading__canvas', root);
     var images = [
-      img(DIR + 'BG.png', { w: 1920, h: 1080 }, 'loading__bg', canvas),
-      img(DIR + '친구들 부르러 가는 중_.png', LAYOUT.text, 'loading__text', canvas)
+      img(DIR + 'BG.webp', { w: 1920, h: 1080 }, 'loading__bg', canvas),
+      img(DIR + '친구들 부르러 가는 중_.webp', LAYOUT.text, 'loading__text', canvas)
     ];
     var bar = el('div', 'loading__bar', canvas);
-    images.push(img(DIR + '로딩바_기본.png', LAYOUT.bar, 'loading__track', bar));
-    this.fill = img(DIR + '로딩바_fill.png', LAYOUT.bar, 'loading__fill', bar);
+    images.push(img(DIR + '로딩바_기본.webp', LAYOUT.bar, 'loading__track', bar));
+    this.fill = img(DIR + '로딩바_fill.webp', LAYOUT.bar, 'loading__fill', bar);
     this.mover = el('div', 'loading__dudu', canvas);                 // 이동 전용 (translateX)
-    this.duduImg = img(DIR + '두두_미니어처.png', LAYOUT.dudu, 'loading__dudu-img', this.mover);  // 회전 전용
+    this.duduImg = img(DIR + '두두_미니어처.webp', LAYOUT.dudu, 'loading__dudu-img', this.mover);  // 회전 전용
     images.push(this.fill, this.duduImg);
     el('div', 'loading__veil', root);                                 // 마지막 페이드아웃용 덮개
 

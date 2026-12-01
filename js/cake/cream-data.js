@@ -20,10 +20,10 @@
   function cream(id, name, color, select, col, row) {
     return {
       id: id, name: name,
-      color: DIR + '컬러_' + color + '.png',
-      check: DIR + '컬러_' + color + '_체크.png',
-      cake: DIR + '케이크_생크림' + id + '.png',
-      select: DIR + 'SELECT_' + select + '.png',
+      color: DIR + '컬러_' + color + '.webp',
+      check: DIR + '컬러_' + color + '_체크.webp',
+      cake: DIR + '케이크_생크림' + id + '.webp',
+      select: DIR + 'SELECT_' + select + '.webp',
       x: 231 + col * 146, y: 192 + row * 147, w: 127, h: 132
     };
   }
@@ -40,9 +40,9 @@
   ];
 
   Cake.creamImageUrls = function () {
-    var urls = ['BG.png', '책상.png', '생크림컬러를골라주세요.png', '화살표_left.png', '화살표_right.png']
+    var urls = ['BG.webp', '책상.webp', '생크림컬러를골라주세요.webp', '화살표_left.webp', '화살표_right.webp']
       .map(function (f) { return DIR + f; });
-    urls.push('@토핑선택/화살표_left_hover.png', '@토핑선택/화살표_right_hover.png');
+    urls.push('@토핑선택/화살표_left_hover.webp', '@토핑선택/화살표_right_hover.webp');
     Cake.creams.forEach(function (c) { urls.push(c.color, c.check, c.cake, c.select); });
     return urls;
   };

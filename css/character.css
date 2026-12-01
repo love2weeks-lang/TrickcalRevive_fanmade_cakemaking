@@ -37,11 +37,15 @@
   will-change: opacity;
 }
 
-/* 보간 Idle 애니메이션 (애니메이션 WebP, assets/anim/*.webp) — 위치·크기는 JS가 지정 */
+/* 보간 Idle 애니메이션 (애니메이션 WebP, assets/anim/*.webp) — 위치·크기는 JS가 지정
+   지금 보이는 것(또는 디졸브 중인 것)만 렌더링 → 숨은 애니메이션이 opacity 0 상태로 계속 재생·메모리를 쓰지 않음 */
 .character__anim {
   position: absolute;
   opacity: 0;
+  display: none;
 }
+.character__anim.is-shown,
+.character__anim.is-dissolving { display: block; }
 
 /* ---------- 볼 잡기 영역 ---------- */
 .cheek-hit {

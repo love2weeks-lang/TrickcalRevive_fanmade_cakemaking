@@ -81,17 +81,36 @@
     }
   }
 
-  /* 리소스 미리 로딩 후 시작 */
+  /* 장면 하나에 필요한 이미지 (대사창 · 선택 버튼 · 캐릭터 포즈) */
+  OpeningStory.prototype._sceneReady = function (scene) {
+    var urls = [scene.dialogue];
+    if (scene.choice) urls.push(scene.choice.off, scene.choice.on);
+    return Promise.all([StageFit.preload(urls), this.animator.prepare([scene.pose])]);
+  };
+
+  /* 단계별 로딩: 첫 장면에 필요한 것만 받고 시작 → 나머지는 쓰일 순서대로 뒤에서 받기 */
   OpeningStory.prototype.start = function () {
     var self = this;
+    var critical = [Opening.ASSETS.bg, Opening.ASSETS.skip];
     var timeout = new Promise(function (r) { setTimeout(r, CONFIG.readyTimeout); });
-    return Promise.race([StageFit.preload(Opening.allImageUrls()), timeout]).then(function () {
+    return Promise.race([Promise.all([StageFit.preload(critical), this._sceneReady(this.scenes[0])]), timeout]).then(function () {
       self.stage.classList.add('is-ready');
       var first = self.goTo(0);
-      // 오프닝이 시작된 뒤 여유 시간에: 로딩 화면 준비 + 다음 화면 이미지 미리 받기
+      self._preloadRest();
+      return first;
+    });
+  };
+
+  /* 볼 포즈 → 다음 장면들(순서대로) → 로딩 화면 → 사도 선택 화면 이미지 */
+  OpeningStory.prototype._preloadRest = function () {
+    var self = this;
+    var chain = this.animator.prepare(['cheekHolding', 'cheekAfter']);
+    this.scenes.slice(1).forEach(function (s) {
+      chain = chain.then(function () { return self._sceneReady(s); });
+    });
+    chain.then(function () {
       self.loading.prepare();
       if (global.Select && Select.allImageUrls) StageFit.preload(Select.allImageUrls());
-      return first;
     });
   };
 
@@ -109,9 +128,13 @@
     if (!scene) return Promise.resolve();
     this.locked = true;
     this.index = i;
-    this.stage.dataset.scene = String(scene.id);
-    return this.scene.render(scene).then(function () {
-      self.locked = false;
+    // 이 장면의 대사창·포즈를 다 받은 뒤 전환 (받는 중에는 지금 화면 유지 → 빈 대사창·캐릭터가 보이지 않음)
+    return this._sceneReady(scene).then(function () {
+      if (self.index !== i) return;
+      self.stage.dataset.scene = String(scene.id);
+      return self.scene.render(scene);
+    }).then(function () {
+      if (self.index === i) self.locked = false;
     });
   };
 

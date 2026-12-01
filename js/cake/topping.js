@@ -52,7 +52,7 @@
     container: $('palette'),
     items: Cake.toppings,
     cheek: screen.cheek,
-    fill: function (btn, t) {              // 기본 버튼은 토핑팔레트.png 에 있으므로 체크 이미지만 겹침
+    fill: function (btn, t) {              // 기본 버튼은 토핑팔레트.webp 에 있으므로 체크 이미지만 겹침
       btn.appendChild(Cake.image(t.check, 127, 132, 'check-img'));
     },
     onSelect: function (id) {

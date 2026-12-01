@@ -16,13 +16,13 @@
   };
 
   Select.LAYOUT = {
-    bg: DIR + 'BG.png',
-    title: { src: DIR + '케이크를 선물할 사도를 선택해 주세요!.png', x: 559, y: 287, w: 805, h: 55 }
+    bg: DIR + 'BG.webp',
+    title: { src: DIR + '케이크를 선물할 사도를 선택해 주세요!.webp', x: 559, y: 287, w: 805, h: 55 }
   };
 
   /* 사도 카드 (왼쪽 → 오른쪽). off = 기본(흑백), on = Hover·선택(컬러) */
   function card(id, name, file, x, w) {
-    return { id: id, name: name, off: DIR + file + '_off.png', on: DIR + file + '_on.png', x: x, y: 391, w: w, h: 401 };
+    return { id: id, name: name, off: DIR + file + '_off.webp', on: DIR + file + '_on.webp', x: x, y: 391, w: w, h: 401 };
   }
   Select.apostles = [
     card('butter',  '버터',           '버터카드',     109,  328),

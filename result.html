@@ -19,6 +19,8 @@
       <div class="result-bg" id="resultBg">
         <img class="result-bg__room" alt="" width="1920" height="1080" draggable="false">
         <img class="result-bg__eating" alt="" width="1920" height="1080" draggable="false">
+        <!-- 먹는 중 배경이 은은하게 밝아지는 효과: 밝게 처리한 같은 배경을 opacity 로만 겹침 (매 프레임 필터 계산 없음) -->
+        <img class="result-bg__eating-glow" alt="" width="1920" height="1080" draggable="false">
         <!-- 먹는 중: 배경 위에서만 반짝이는 별 (캐릭터·케이크보다 뒤) -->
         <div class="result-sparkles" aria-hidden="true">
           <i style="--x:210px; --y:190px; --s:54px; --d:0s"></i>
@@ -72,8 +74,8 @@
       </button>
       <!-- 결과 카드 저장: 이번 범위 제외. 추가 시 Result.LAYOUT.cardBtn 위치에 아래 버튼을 살림
       <button type="button" class="result-btn result-btn--card img-btn" id="cardBtn" aria-label="결과 카드 저장">
-        <img class="result-btn__off" src="@결과/@아멜리아/카드저장BTN_OFF.png" alt="" width="427" height="115">
-        <img class="result-btn__on" src="@결과/@아멜리아/카드저장BTN_ON.png" alt="" width="427" height="115">
+        <img class="result-btn__off" src="@결과/@아멜리아/카드저장BTN_OFF.webp" alt="" width="427" height="115">
+        <img class="result-btn__on" src="@결과/@아멜리아/카드저장BTN_ON.webp" alt="" width="427" height="115">
       </button>
       -->
     </div>

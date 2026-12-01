@@ -35,7 +35,7 @@
   --dudu-hop: -8px;              /* 점프 높이 */
 }
 
-/* 서브타이틀이 TITLE.png 에 합쳐져 있는 동안: 타이틀 한 덩어리가 처음부터 등장 */
+/* 서브타이틀이 TITLE.webp 에 합쳐져 있는 동안: 타이틀 한 덩어리가 처음부터 등장 */
 .stage:not(.has-subtitle) {
   --title-delay: 0.1s;
 }

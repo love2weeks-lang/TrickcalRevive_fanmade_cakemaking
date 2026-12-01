@@ -20,20 +20,20 @@
   };
 
   /* id       : selectedDecorationId 로 저장되는 값 (satisfaction.js 의 DECORATION 과 동일)
-     file     : 레이어 파일명의 장식 이름  ('장식_' + file + '_레이어N.png')
-     btn      : 버튼 파일명 ('장식_' + btn + '.png' / '_체크.png')
+     file     : 레이어 파일명의 장식 이름  ('장식_' + file + '_레이어N.webp')
+     btn      : 버튼 파일명 ('장식_' + btn + '.webp' / '_체크.webp')
      layers   : { 레이어번호: [x, y, w, h] } — 실제로 있는 레이어만 적음 */
   function decoration(id, name, file, btn, layers, infoH) {
     var i = Number(id) - 1;
     var list = Object.keys(layers).map(function (n) {
       var l = layers[n];
-      return { level: Number(n), src: DIR + '장식_' + file + '_레이어' + n + '.png', x: l[0], y: l[1], w: l[2], h: l[3] };
+      return { level: Number(n), src: DIR + '장식_' + file + '_레이어' + n + '.webp', x: l[0], y: l[1], w: l[2], h: l[3] };
     });
     return {
       id: id, name: name, layers: list,
-      base: DIR + '장식_' + btn + '.png',
-      check: DIR + '장식_' + btn + '_체크.png',
-      select: { src: DIR + 'SELECT_' + id + '_' + file + '.png', w: 687, h: infoH || 185, y: 1058 - (infoH || 185) },
+      base: DIR + '장식_' + btn + '.webp',
+      check: DIR + '장식_' + btn + '_체크.webp',
+      select: { src: DIR + 'SELECT_' + id + '_' + file + '.webp', w: 687, h: infoH || 185, y: 1058 - (infoH || 185) },
       x: 231 + (i % 2) * 146, y: 192 + Math.floor(i / 2) * 147
     };
   }
@@ -51,8 +51,8 @@
   ];
 
   Cake.decorationImageUrls = function () {
-    var urls = [DIR + '장식을골라주세요.png', '@토핑선택/화살표_left_hover.png', '@토핑선택/화살표_right_hover.png'];
-    ['BG.png', '책상.png', '화살표_left.png', '화살표_right.png'].forEach(function (f) { urls.push('@생크림선택/' + f); });
+    var urls = [DIR + '장식을골라주세요.webp', '@토핑선택/화살표_left_hover.webp', '@토핑선택/화살표_right_hover.webp'];
+    ['BG.webp', '책상.webp', '화살표_left.webp', '화살표_right.webp'].forEach(function (f) { urls.push('@생크림선택/' + f); });
     Cake.decorations.forEach(function (d) {
       urls.push(d.base, d.check, d.select.src);
       d.layers.forEach(function (l) { urls.push(l.src); });

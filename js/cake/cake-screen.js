@@ -85,11 +85,13 @@
         joy.react(Cake.isFavorite(GameState.get().selectedCharacterId, category, id));
       },
       start: function (urls) {
+        // 화면 이미지 + 사도는 Idle 포즈만 먼저 (보간 애니메이션 1개). 볼·기쁨 포즈는 시작 후 뒤에서 준비
         var timeout = new Promise(function (r) { setTimeout(r, cfg.readyTimeout); });
-        return Promise.race([StageFit.preload(urls.concat(Cake.apostleImageUrls(apostle))), timeout]).then(function () {
+        return Promise.race([Promise.all([StageFit.preload(urls), animator.prepare(['idle'])]), timeout]).then(function () {
           animator.setPose('idle');
           stage.classList.add('is-ready');
           cheek.setEnabled(true);
+          animator.prepare(['cheekHolding', 'cheekAfter', 'joy']);
         });
       }
     };

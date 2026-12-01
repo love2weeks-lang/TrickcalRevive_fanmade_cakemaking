@@ -95,6 +95,7 @@
 
     el.bg.querySelector('.result-bg__room').src = file('bg');
     el.bg.querySelector('.result-bg__eating').src = file('eatingBg');
+    el.bg.querySelector('.result-bg__eating-glow').src = file('eatingBg');
     el.table.src = file('table');
     box(el.table, L.table);
 
@@ -136,7 +137,8 @@
       root: $('#eatingProgress', this.stage),
       layout: { bar: L.eating.bar, text: L.eating.text, mini: { x: mini.x, y: mini.y, w: mini.w, h: mini.h } },
       files: { track: file('barTrack'), fill: file('barFill'), text: file('eatingText'), mini: ch.dir + mini.file },
-      urls: Result.scoreUrls(ch, this.data.scoreKey),
+      // 점수 발표 화면 이미지 + 그때 쓸 두두·사도 포즈를 다 받기 전에는 100% 가 되지 않음 (로딩 화면과 같은 규칙)
+      urls: Result.scoreUrls(ch, this.data.scoreKey).concat(this.scorePoseUrls()),
       reduceMotion: this.reduceMotion
     });
 
@@ -313,8 +315,28 @@
     }, 120);
   };
 
-  ResultScreen.prototype.imageUrls = function () {
-    return Result.imageUrls(this.ch, this.data.scoreKey).concat(this.cakeUrls);
+  /* 단계별 로딩: 도입 화면(배경·탁자·케이크·말풍선·도입 포즈)만 준비되면 시작 */
+  ResultScreen.prototype.prepareIntro = function () {
+    var ch = this.ch;
+    return Promise.all([
+      StageFit.preload(Result.introUrls(ch).concat(this.cakeUrls)),
+      this.animators.dudu.prepare([ch.intro.dudu]),
+      this.animators.target.prepare([ch.intro.target])
+    ]);
+  };
+
+  /* 도입을 보는 동안: 볼 포즈 · 먹는 중 · 점수 발표에 쓸 것만 뒤에서 (다른 점수의 표정은 받지 않음) */
+  ResultScreen.prototype.prepareLater = function () {
+    var ch = this.ch, r = ch.results[this.data.scoreKey];
+    StageFit.preload(Result.laterUrls(ch, this.data.scoreKey));
+    this.animators.dudu.prepare(['cheekHolding', 'cheekAfter', ch.eating.dudu, r.dudu]);
+    this.animators.target.prepare(['cheekHolding', 'cheekAfter', ch.eating.target, r.target]);
+  };
+
+  /* 점수 발표 때 보일 두두·사도 포즈 이미지 주소 */
+  ResultScreen.prototype.scorePoseUrls = function () {
+    var r = this.ch.results[this.data.scoreKey];
+    return this.animators.dudu.urlsFor([r.dudu]).concat(this.animators.target.urlsFor([r.target]));
   };
 
   Result.ResultScreen = ResultScreen;
@@ -340,9 +362,10 @@
     var screen = Result.screen = new ResultScreen(stage, readOverrides(Result.fromGameState()));
     screen.setState('intro');                       // 첫 그림을 먼저 정해 두고 이미지 로딩
     var timeout = new Promise(function (r) { setTimeout(r, CFG.readyTimeout); });
-    Promise.race([StageFit.preload(screen.imageUrls()), timeout]).then(function () {
+    Promise.race([screen.prepareIntro(), timeout]).then(function () {
       stage.classList.add('is-ready');
       screen.play();
+      screen.prepareLater();
     });
 
     // 뒤로 가기(bfcache) 복원 시 처음부터 다시 재생

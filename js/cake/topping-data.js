@@ -27,10 +27,10 @@
     opt = opt || {};
     return {
       id: id, name: name, aliases: opt.aliases || [],
-      check: DIR + '토핑_' + id + '_' + (opt.checkPrefix || '') + name + '_체크.png',
-      overlay: { src: DIR + name + '.png', w: w, h: h,
+      check: DIR + '토핑_' + id + '_' + (opt.checkPrefix || '') + name + '_체크.webp',
+      overlay: { src: DIR + name + '.webp', w: w, h: h,
                  x: Cake.TOPPING_ANCHOR.x + dx - w / 2, y: Cake.TOPPING_ANCHOR.y + dy - h / 2 },
-      select: { src: DIR + 'SELECT_' + id + '_' + name + '.png', w: 687, h: opt.infoH || 185, y: 1058 - (opt.infoH || 185) },
+      select: { src: DIR + 'SELECT_' + id + '_' + name + '.webp', w: 687, h: opt.infoH || 185, y: 1058 - (opt.infoH || 185) },
       x: 231 + (i % 2) * 146, y: 192 + Math.floor(i / 2) * 147
     };
   }
@@ -54,9 +54,9 @@
   };
 
   Cake.toppingImageUrls = function () {
-    var urls = ['토핑을골라주세요.png', '토핑팔레트.png', '화살표_left_hover.png', '화살표_right_hover.png']
+    var urls = ['토핑을골라주세요.webp', '토핑팔레트.webp', '화살표_left_hover.webp', '화살표_right_hover.webp']
       .map(function (f) { return DIR + f; });
-    ['BG.png', '책상.png', '화살표_left.png', '화살표_right.png'].forEach(function (f) { urls.push('@생크림선택/' + f); });
+    ['BG.webp', '책상.webp', '화살표_left.webp', '화살표_right.webp'].forEach(function (f) { urls.push('@생크림선택/' + f); });
     Cake.toppings.forEach(function (t) { urls.push(t.check, t.overlay.src, t.select.src); });
     return urls;
   };

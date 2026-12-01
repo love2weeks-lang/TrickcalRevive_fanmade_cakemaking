@@ -22,14 +22,22 @@
 .result-bg { left: 0; top: 0; width: 1920px; height: 1080px; }
 .result-bg img { position: absolute; left: 0; top: 0; }
 .result-bg { overflow: hidden; }
-.result-bg__eating { visibility: hidden; }
-.result[data-state="eating"] .result-bg__eating {
+.result-bg__eating,
+.result-bg__eating-glow { visibility: hidden; }
+.result[data-state="eating"] .result-bg__eating { visibility: visible; }
+/* 배경만 은은하게 밝아졌다 돌아옴 (기존과 같은 밝기·속도)
+   필터는 고정값으로 한 번만 그리고, 움직임은 opacity 로만 → 전체 화면을 매 프레임 다시 그리지 않음 */
+.result-bg__eating-glow {
+  filter: brightness(1.06) saturate(1.05);
+  opacity: 0;
+}
+.result[data-state="eating"] .result-bg__eating-glow {
   visibility: visible;
-  animation: eating-bg-glow 1.6s ease-in-out infinite alternate;   /* 배경만 은은하게 밝아졌다 돌아옴 */
+  animation: eating-bg-glow 1.6s ease-in-out infinite alternate;
 }
 @keyframes eating-bg-glow {
-  from { filter: brightness(1); }
-  to   { filter: brightness(1.06) saturate(1.05); }
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
 /* 먹는 중 별 반짝임 (샤라랑): 배경 레이어 안에서만 → 캐릭터·케이크는 그대로 */
@@ -43,7 +51,7 @@
   width: var(--size);
   height: var(--size);
   background: radial-gradient(circle, #fff 0 40%, rgba(255, 255, 255, 0.9) 55%, rgba(255, 255, 255, 0) 80%);
-  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9));
+  /* (drop-shadow 필터 제거: clip-path 가 그림자를 잘라내 보이지 않으면서 매 프레임 필터 계산만 하던 부분) */
   clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);   /* 4갈래 반짝이 */
   opacity: 0;
 }
@@ -154,7 +162,7 @@
 }
 /* ---------- 동작 줄이기: 별 반짝임·튀어나옴·하트 이동 없이 바로 표시 ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .result[data-state="eating"] .result-bg__eating,
+  .result[data-state="eating"] .result-bg__eating-glow,
   .result[data-state="eating"] .result-sparkles i,
   .eating-progress__mini-img,
   .result[data-state="result"] .score-panel__heart,

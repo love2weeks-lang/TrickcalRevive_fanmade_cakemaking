@@ -12,6 +12,14 @@
        그동안 나가는 프레임은 아래에서 불투명하게 유지 → 전환 중 캐릭터가 비쳐 보이지 않음
      - 페이드가 끝나면 나가는 프레임을 즉시 숨김 → 두 프레임이 오래 겹치는 잔상 없음
      - 포즈가 바뀔 때(장면·볼 인터랙션)는 페이드 없이 즉시 교체
+
+   로딩 (성능 · 깜빡임 방지)
+     - <img> 는 만들어 두되 src 는 그 포즈가 처음 필요할 때 지정 (data-src) → 쓰지 않는 포즈는 받지 않음
+       · 보간 애니메이션(WebP)이 있는 포즈는 애니메이션만 받고, PNG 프레임은 '동작 줄이기'일 때만 받음
+     - 새 포즈는 '끝까지 다운로드 + 디코드'된 뒤에만 표시. 그 전에는 지금 보이는 포즈를 그대로 유지
+       → 받다 만 애니메이션 WebP 가 앞 프레임만 반복하거나 비어 보이는 깜빡임 방지
+     - 보이지 않는 애니메이션 WebP 는 display:none (css/character.css) → 숨은 채로 재생·메모리 점유하지 않음
+     - prepare(['포즈', …]) : 화면 시작 전 / 다음 장면 전에 필요한 포즈만 미리 준비 (Promise)
    ========================================================= */
 (function (global) {
   'use strict';
@@ -25,7 +33,7 @@
      --------------------------------------------------------- */
   Opening.dissolve = function (oldEls, newEls, ms, done) {
     var all = oldEls.concat(newEls);
-    all.forEach(function (el) { el.style.transition = 'none'; });
+    all.forEach(function (el) { el.style.transition = 'none'; el.classList.add('is-dissolving'); });   // 디졸브 중에는 숨김 처리된 애니메이션도 표시
     oldEls.forEach(function (el) { el.style.opacity = '1'; el.style.zIndex = '1'; });
     newEls.forEach(function (el) { el.style.opacity = '0'; el.style.zIndex = '3'; });
     if (all.length) void all[0].offsetWidth;           // 시작값 확정
@@ -42,7 +50,7 @@
       if (finished) return;
       finished = true;
       clearTimeout(timer);
-      all.forEach(function (el) { el.style.transition = 'none'; });
+      all.forEach(function (el) { el.style.transition = 'none'; el.classList.remove('is-dissolving'); });
       oldEls.forEach(function (el) { el.style.opacity = '0'; el.style.zIndex = ''; });
       newEls.forEach(function (el) { el.style.opacity = '1'; el.style.zIndex = ''; });
       if (done) done();
@@ -83,7 +91,7 @@
       self.frameEls[name] = self.poses[name].frames.map(function (f, i) {
         var img = document.createElement('img');
         img.className = 'character__frame';
-        img.src = f.src;
+        img.dataset.src = f.src;          // 처음 필요할 때 로드 (loadEl)
         img.alt = '';
         img.draggable = false;
         img.width = f.w;          // 원본 크기·비율 그대로
@@ -101,7 +109,7 @@
       if (anim) {
         var a = document.createElement('img');
         a.className = 'character__anim';
-        a.src = anim.src;
+        a.dataset.src = anim.src;         // 처음 필요할 때 로드 (loadEl)
         a.alt = '';
         a.draggable = false;
         a.width = anim.w;
@@ -113,6 +121,50 @@
         self.animEls[name] = a;
       }
     });
+  };
+
+  /* 요소 하나를 로드 + 디코드 (끝까지 받은 뒤 resolve). 한 번만 요청 */
+  function loadEl(el) {
+    if (el._ready) return el._ready;
+    if (!el.getAttribute('src')) el.src = el.dataset.src;
+    el._ready = new Promise(function (resolve) {
+      var done = function () { el.dataset.loaded = '1'; resolve(); };
+      var decode = function () { (el.decode ? el.decode().catch(function () {}) : Promise.resolve()).then(done); };
+      if (el.complete && el.naturalWidth) decode();
+      else {
+        el.addEventListener('load', decode, { once: true });
+        el.addEventListener('error', done, { once: true });   // 실패해도 진행이 멈추지 않게
+      }
+    });
+    return el._ready;
+  }
+
+  /* 이 포즈를 지금 방식(동작 줄이기 / 보간 애니메이션 / 고정 / 2프레임)으로 보여 주는 데 필요한 요소 */
+  CharacterAnimator.prototype._needed = function (pose) {
+    if (!pose || !this.frameEls[pose]) return [];
+    var frames = this.frameEls[pose], m = this._motion(pose);
+    if (this._isStatic()) return [frames[m.still !== null ? m.still : Math.min(this.staticIndex, frames.length - 1)]];
+    if (this.animEls[pose]) return [this.animEls[pose]];
+    if (m.still !== null) return [frames[m.still]];
+    return frames.slice();
+  };
+
+  CharacterAnimator.prototype._isLoaded = function (pose) {
+    return this._needed(pose).every(function (el) { return el.dataset.loaded === '1'; });
+  };
+
+  /* 포즈 미리 준비 (화면 시작 전 · 다음 장면 전). 이미 준비됐으면 즉시 resolve */
+  CharacterAnimator.prototype.prepare = function (names) {
+    var self = this, els = [];
+    names.forEach(function (n) { els = els.concat(self._needed(n)); });
+    return Promise.all(els.map(loadEl));
+  };
+
+  /* 포즈 준비에 필요한 이미지 주소 (다른 로딩 진행률에 포함할 때) */
+  CharacterAnimator.prototype.urlsFor = function (names) {
+    var self = this, urls = [];
+    names.forEach(function (n) { self._needed(n).forEach(function (el) { urls.push(el.dataset.src); }); });
+    return urls;
   };
 
   /* 보간 애니메이션 표시 (프레임 교체 타이머 없이 WebP 가 스스로 루프) */
@@ -212,9 +264,18 @@
   CharacterAnimator.prototype._restartLoop = function () {
     var self = this;
     if (this._endDissolve && !this._inTransition) this._endDissolve();   // 진행 중 디졸브는 즉시 마무리
+    var pose = this._activePose();
+
+    // 새 포즈 이미지가 아직 다 오지 않았으면: 지금 보이는 포즈(와 그 움직임)를 그대로 두고, 준비되면 다시 적용
+    if (pose && !this._isLoaded(pose)) {
+      this.prepare([pose]).then(function () {
+        if (self._activePose() === pose) self._restartLoop();
+      });
+      return;
+    }
+
     clearTimeout(this.timer);
     this.timer = null;
-    var pose = this._activePose();
 
     if (this._isStatic()) {                   // 동작 줄이기: 대표 프레임 정지
       var s = pose ? this._motion(pose).still : null;
@@ -252,6 +313,7 @@
 
   /* 장면 포즈 지정. 같은 포즈면 아무것도 하지 않음 (깜빡임·리셋 없음) */
   CharacterAnimator.prototype.setPose = function (name) {
+    this._pendingBase = null;
     if (this.basePose === name && !this.overridePose) return false;
     this.basePose = name;
     this.overridePose = null;
@@ -263,6 +325,15 @@
   CharacterAnimator.prototype.transitionTo = function (name, ms) {
     if (this._endDissolve) this._endDissolve();
     if (this.basePose === name && !this.overridePose) return Promise.resolve();
+    // 디졸브는 두 포즈가 모두 보여야 하므로, 새 포즈를 다 받은 뒤 시작 (그동안 현재 포즈 유지)
+    if (!this._isLoaded(name)) {
+      var me = this;
+      this._pendingBase = name;
+      return this.prepare([name]).then(function () {
+        if (me._pendingBase === name) return me.transitionTo(name, ms);
+      });
+    }
+    this._pendingBase = null;
     var visible = function (root) {
       return Array.prototype.filter.call(root.children, function (el) { return el.style.opacity === '1'; });
     };
@@ -301,7 +372,17 @@
   /* 임시 포즈로 디졸브 (name=null 이면 기본 포즈로 복귀) */
   CharacterAnimator.prototype.transitionOverride = function (name, ms) {
     if (this._endDissolve) this._endDissolve();
+    this._pendingOverride = null;
     if (this.overridePose === name) return;
+    // 임시 포즈(예: 기쁨)를 아직 다 받지 않았으면 준비된 뒤 전환 (그 사이 취소되면 하지 않음)
+    if (name && !this._isLoaded(name)) {
+      var me = this;
+      this._pendingOverride = name;
+      this.prepare([name]).then(function () {
+        if (me._pendingOverride === name) me.transitionOverride(name, ms);
+      });
+      return;
+    }
     var visible = function (root) {
       return Array.prototype.filter.call(root.children, function (el) { return el.style.opacity === '1'; });
     };
