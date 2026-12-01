@@ -361,8 +361,7 @@
 
     var screen = Result.screen = new ResultScreen(stage, readOverrides(Result.fromGameState()));
     screen.setState('intro');                       // 첫 그림을 먼저 정해 두고 이미지 로딩
-    var timeout = new Promise(function (r) { setTimeout(r, CFG.readyTimeout); });
-    Promise.race([screen.prepareIntro(), timeout]).then(function () {
+    StageFit.whenReady(function () { return screen.prepareIntro(); }, CFG.readyTimeout).then(function () {
       stage.classList.add('is-ready');
       screen.play();
       screen.prepareLater();

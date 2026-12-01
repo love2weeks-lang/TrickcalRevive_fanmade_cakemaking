@@ -52,5 +52,17 @@
     }));
   }
 
-  global.StageFit = { init: init, waitForImage: waitForImage, preload: preload, DESIGN_W: DESIGN_W, DESIGN_H: DESIGN_H };
+  /* 화면 시작 대기: 준비 작업이 끝나거나 · 실패하거나 · 시간이 지나면 반드시 resolve
+     (스크립트 오류·이미지 오류가 있어도 화면이 배경만 보인 채 멈추지 않도록) */
+  function whenReady(work, timeoutMs) {
+    var job;
+    try { job = Promise.resolve(typeof work === 'function' ? work() : work); }
+    catch (e) { job = Promise.reject(e); }
+    var timeout = new Promise(function (r) { setTimeout(r, timeoutMs); });
+    return Promise.race([job, timeout]).catch(function (e) {
+      if (global.console) console.warn('[StageFit] 준비 중 오류 → 그대로 시작합니다', e);
+    });
+  }
+
+  global.StageFit = { init: init, waitForImage: waitForImage, preload: preload, whenReady: whenReady, DESIGN_W: DESIGN_W, DESIGN_H: DESIGN_H };
 })(window);

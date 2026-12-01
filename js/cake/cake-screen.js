@@ -86,10 +86,11 @@
       },
       start: function (urls) {
         // 화면 이미지 + 사도는 Idle 포즈만 먼저 (보간 애니메이션 1개). 볼·기쁨 포즈는 시작 후 뒤에서 준비
-        var timeout = new Promise(function (r) { setTimeout(r, cfg.readyTimeout); });
-        return Promise.race([Promise.all([StageFit.preload(urls), animator.prepare(['idle'])]), timeout]).then(function () {
+        return StageFit.whenReady(function () {
+          return Promise.all([StageFit.preload(urls), animator.prepare(['idle'])]);
+        }, cfg.readyTimeout).then(function () {
+          stage.classList.add('is-ready');            // 어떤 경우에도 화면은 표시
           animator.setPose('idle');
-          stage.classList.add('is-ready');
           cheek.setEnabled(true);
           animator.prepare(['cheekHolding', 'cheekAfter', 'joy']);
         });

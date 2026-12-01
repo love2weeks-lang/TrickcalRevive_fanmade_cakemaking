@@ -70,9 +70,8 @@
       });
     });
 
-    var timeout = new Promise(function (r) { setTimeout(r, Select.CONFIG.readyTimeout); });
-    // 이미지 준비 후 표시 (로딩 화면에서 넘어온 경우 css/select.css 가 페이드인)
-    Promise.race([StageFit.preload(Select.allImageUrls()), timeout]).then(function () {
+    // 이미지 준비 후 표시 (로딩 화면에서 넘어온 경우 css/select.css 가 페이드인). 오류가 나도 화면은 표시
+    StageFit.whenReady(function () { return StageFit.preload(Select.allImageUrls()); }, Select.CONFIG.readyTimeout).then(function () {
       stage.classList.add('is-ready');
     });
   }

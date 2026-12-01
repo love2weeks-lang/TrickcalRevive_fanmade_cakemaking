@@ -92,8 +92,9 @@
   OpeningStory.prototype.start = function () {
     var self = this;
     var critical = [Opening.ASSETS.bg, Opening.ASSETS.skip];
-    var timeout = new Promise(function (r) { setTimeout(r, CONFIG.readyTimeout); });
-    return Promise.race([Promise.all([StageFit.preload(critical), this._sceneReady(this.scenes[0])]), timeout]).then(function () {
+    return StageFit.whenReady(function () {
+      return Promise.all([StageFit.preload(critical), self._sceneReady(self.scenes[0])]);
+    }, CONFIG.readyTimeout).then(function () {
       self.stage.classList.add('is-ready');
       var first = self.goTo(0);
       self._preloadRest();

@@ -26,8 +26,7 @@
 
   /* ---------- 로드 후 시작 ---------- */
   var images = Array.prototype.slice.call(stage.querySelectorAll('img'));
-  var timeout = new Promise(function (resolve) { setTimeout(resolve, CONFIG.readyTimeout); });
-  Promise.race([Promise.all(images.map(StageFit.waitForImage)), timeout]).then(function () {
+  StageFit.whenReady(function () { return Promise.all(images.map(StageFit.waitForImage)); }, CONFIG.readyTimeout).then(function () {
     stage.classList.add('is-ready');
   });
 
