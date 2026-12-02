@@ -22,7 +22,7 @@
     inputCooldown: 350,     // 클릭 진행: 연속 클릭으로 단계가 건너뛰어지지 않도록 (ms)
     // 먹는 중 → 점수 발표: 진행 바가 100% 가 되면 자동 전환. 시간 값은 로딩 화면과 공유
     //   (js/common/loading-screen.js DEFAULTS: minDuration 0.8초 + 도착 후 유지 0.3초)
-    retryUrl: 'index.html',   // 다시하기 → 메인 화면 (Result.onRetry 를 지정하면 그쪽이 우선)
+    retryUrl: 'main.html',    // 다시하기 → 메인 화면 (index.html 은 BGM 틀이라 화면 안에서는 main.html 로) (Result.onRetry 를 지정하면 그쪽이 우선)
     cakeOffset: { x: 0, y: 20 },   // 결과 화면 케이크 = 케이크 만들기 화면보다 20px 아래
     readyTimeout: 5000
   };

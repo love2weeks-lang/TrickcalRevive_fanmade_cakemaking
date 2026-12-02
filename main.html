@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>두두의 크리스마스 케이크 대작전!</title>
+
+  <link rel="preload" as="image" href="@메인화면_수정/BG.webp">
+  <link rel="preload" as="image" href="@메인화면_수정/BTN_ON.webp">  <!-- 첫 Hover 깜빡임 방지 -->
+
+  <link rel="stylesheet" href="css/base.css?v=20261202e">
+  <link rel="stylesheet" href="css/main.css?v=20261202e">
+</head>
+<body>
+  <main class="viewport">
+    <!-- 1920×1080 디자인 캔버스 (stage-fit.js 가 화면 크기에 맞춰 비율 그대로 축소·확대) -->
+    <div class="stage" id="stage">
+
+      <!-- BACKGROUND · CURTAIN · TABLE · 로고 · FOOTER 크레딧 (BG.webp 한 장, 움직이지 않음) -->
+      <img class="bg" src="@메인화면_수정/BG.webp" alt="" width="1920" height="1080" draggable="false">
+
+      <!-- DUDU: 바깥 div 는 위치, 안쪽 img 만 바운스 -->
+      <div class="dudu">
+        <img class="dudu__img" src="@메인화면_수정/두두.webp" alt="휘핑기를 들고 엎드린 두두" width="951" height="598" draggable="false">
+      </div>
+
+      <!-- SUBTITLE + TITLE
+           지금은 TITLE.webp 한 장에 '두두와 함께하는'과 메인 타이틀이 합쳐져 있어 한 덩어리로 등장합니다.
+           분리 PNG를 받으면 아래 한 줄을 두 줄로 바꾸면 순차 등장(서브 → 0.2초 뒤 메인)이 자동 적용됩니다.
+             <img class="subtitle" src="@메인화면_수정/SUB_TITLE.webp" alt="두두와 함께하는" ...>
+             <h1 class="title"><img src="@메인화면_수정/TITLE_MAIN.webp" alt="크리스마스 케이크 대작전" ...></h1> -->
+      <h1 class="title"><img src="@메인화면_수정/TITLE.webp" alt="두두와 함께하는 크리스마스 케이크 대작전" width="1273" height="223" draggable="false"></h1>
+
+      <!-- GAME START (Default / Hover 이미지를 같은 좌표에 겹침) -->
+      <button type="button" class="start-btn img-btn" id="startBtn" aria-label="GAME START">
+        <span class="start-btn__body">
+          <img class="start-btn__img" src="@메인화면_수정/BTN_OFF.webp" alt="" width="448" height="120" draggable="false">
+          <img class="start-btn__img start-btn__img--hover" src="@메인화면_수정/BTN_ON.webp" alt="" width="448" height="120" draggable="false">
+        </span>
+      </button>
+
+    </div>
+  </main>
+
+  <script src="js/common/stage-fit.js?v=20261202e"></script>
+  <script src="js/common/sound.js?v=20261202e" data-bgm="after-start"></script>  <!-- BGM · 재료 효과음 · 소리 ON/OFF -->
+  <script src="js/common/game-state.js?v=20261202e"></script>
+  <script src="js/main.js?v=20261202e"></script>
+</body>
+</html>

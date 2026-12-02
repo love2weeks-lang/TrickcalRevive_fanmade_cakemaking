@@ -9,7 +9,8 @@ GitHub Pages 로 배포된 주소에서 바로 플레이할 수 있습니다.
 
 ## 화면 흐름
 
-메인(`index.html`) → 오프닝(`opening.html`) → 로딩 → 사도 선택(`select.html`)
+시작 주소 `index.html` 은 BGM 이 끊기지 않게 하는 틀이고, 게임 화면은 그 안에서 바뀝니다.
+메인(`main.html`) → 오프닝(`opening.html`) → 로딩 → 사도 선택(`select.html`)
 → 생크림(`cream.html`) → 토핑(`topping.html`) → 장식(`decoration.html`) → 결과(`result.html`)
 
 ## 로컬에서 실행
