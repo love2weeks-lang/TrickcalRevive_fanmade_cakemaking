@@ -31,8 +31,14 @@
     var f = function (k) { return cc.dir + C.files[k]; };
 
     // 사도: 결과 화면 포즈 프레임을 같은 크기로 옮김
-    var t = ch.poses[r.target][cc.target.frame];
-    var target = { src: t[0], x: t[3] + cc.target.offset.x, y: t[4] + cc.target.offset.y, w: t[1], h: t[2] };
+    var target, tp = cc.target.poses && cc.target.poses[r.target];
+    if (tp) {                                            // 포즈별 카드 좌표 직접 지정 (+ 배율)
+      var s = cc.target.scale || 1, ft = ch.poses[r.target][tp.frame];
+      target = { src: ft[0], x: tp.x, y: tp.y, w: ft[1] * s, h: ft[2] * s };
+    } else {
+      var t = ch.poses[r.target][cc.target.frame];
+      target = { src: t[0], x: t[3] + cc.target.offset.x, y: t[4] + cc.target.offset.y, w: t[1], h: t[2] };
+    }
 
     // 두두: 오프닝 프레임 (오프닝 좌표) + 반전·축소 transform
     var A = global.Opening.CHARACTER_ANCHOR;

@@ -6,6 +6,7 @@
      ribbon       : 리본 프레임 위치
      table        : 탁자 위치
      target       : 사도 = 결과 화면 포즈 _1 프레임을 같은 크기로 offset 만큼 옮김 (결과 화면 좌표 → 카드 좌표)
+                    또는 poses: { 포즈: { frame, x, y } } 로 포즈별 카드 좌표를 직접 지정 (+ scale)
      dudu         : 두두 = 오프닝 프레임 좌표에 이 transform (좌우 반전 + 0.82배, 결과 화면 transform 을 옮긴 값)
                     frame : 포즈별로 쓸 프레임 번호 (시안과 같은 장)
      cakeOffset   : 케이크 = 케이크 만들기 화면 좌표(Cake.cakeLayers) + offset
@@ -17,6 +18,13 @@
   'use strict';
 
   var Result = global.Result = global.Result || {};
+
+  var SHARED = '@결과카드/@아멜리아/';          // 사도 공통 카드 리소스 (BG_앞 · BG · 리본 · 탁자 · 하트 · 안쪽마스크)
+  var DUDU = {                                   // 두두는 모든 카드에서 같은 자리
+    transform: [-0.82, 0, 0, 0.82, 978.19, 169.78],
+    frame: { normal: 0, sad: 1, happy: 1, joy: 1 }
+  };
+  var CAKE_OFFSET = { x: -420, y: 195 };
 
   Result.CARD = {
     width: 1080,
@@ -39,12 +47,56 @@
         ribbon: { x: 46, y: 25 },
         table: { x: 0, y: 741 },
         target: { offset: { x: -631, y: 95 }, frame: 0 },
-        dudu: {
-          transform: [-0.82, 0, 0, 0.82, 978.19, 169.78],
-          frame: { normal: 0, happy: 1, joy: 1, sad: 0 }
-        },
-        cakeOffset: { x: -420, y: 195 },
+        dudu: DUDU,
+        cakeOffset: CAKE_OFFSET,
         hearts: { x: 598, y: 227 }          // 하트.png = 하트 3개가 한 장 (원본 크기)
+      },
+
+      /* 아래 사도들: 리본 · 방 배경 · 탁자 · 하트 이미지는 아멜리아 카드와 픽셀까지 같아 공통 폴더 사용
+         사도 위치는 포즈마다 시안에서 직접 측정 (target.poses: 포즈 → 프레임 번호 · 카드 좌표, scale 은 결과 화면과 같은 배율) */
+      sylvia: {
+        dir: SHARED, roomBg: { x: 0, y: 44 }, ribbon: { x: 46, y: 25 }, table: { x: 0, y: 741 },
+        target: { scale: 1, poses: {
+          surprised: { frame: 0, x: 501, y: 205 },   // 60
+          basic:     { frame: 0, x: 474, y: 211 },   // 70
+          joy:       { frame: 0, x: 494, y: 207 },   // 80 · 90
+          happy:     { frame: 0, x: 498, y: 208 }    // 100 · MAX
+        } },
+        dudu: DUDU, cakeOffset: CAKE_OFFSET,
+        hearts: { x: 548, y: 278 }
+      },
+      daya: {
+        dir: SHARED, roomBg: { x: 0, y: 44 }, ribbon: { x: 46, y: 25 }, table: { x: 0, y: 741 },
+        target: { scale: 1.05, poses: {
+          sad:   { frame: 0, x: 310, y: 259 },
+          basic: { frame: 0, x: 308, y: 261 },
+          joy:   { frame: 0, x: 231, y: 246 },
+          happy: { frame: 1, x: 294, y: 260 }
+        } },
+        dudu: DUDU, cakeOffset: CAKE_OFFSET,
+        hearts: { x: 548, y: 238 }
+      },
+      seline: {
+        dir: SHARED, roomBg: { x: 0, y: 44 }, ribbon: { x: 46, y: 25 }, table: { x: 0, y: 741 },
+        target: { scale: 1.09, poses: {
+          angry: { frame: 0, x: 508, y: 213 },
+          basic: { frame: 0, x: 497, y: 209 },
+          joy:   { frame: 0, x: 500, y: 214 },
+          happy: { frame: 0, x: 498, y: 205 }
+        } },
+        dudu: DUDU, cakeOffset: CAKE_OFFSET,
+        hearts: { x: 598, y: 227 }
+      },
+      butter: {
+        dir: SHARED, roomBg: { x: 0, y: 44 }, ribbon: { x: 46, y: 25 }, table: { x: 0, y: 741 },
+        target: { scale: 1, poses: {
+          sad:   { frame: 0, x: 552, y: 328 },
+          basic: { frame: 0, x: 527, y: 285 },
+          joy:   { frame: 0, x: 515, y: 284 },
+          happy: { frame: 1, x: 491, y: 269 }
+        } },
+        dudu: DUDU, cakeOffset: CAKE_OFFSET,
+        hearts: { x: 598, y: 227 }
       }
     }
   };
