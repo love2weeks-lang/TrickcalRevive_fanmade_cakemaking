@@ -1,7 +1,7 @@
 /* =========================================================
    결과 카드 저장 — 버튼을 누를 때만 1080×1350 캔버스 한 장에 그려 PNG 로 내보냄
-   - 레이어 (아래 → 위): BG_앞 · 방 배경 · 두두 · 사도 · 탁자 · 케이크 · 하트(100·MAX) · 리본
-     방 배경~하트는 리본 안쪽(안쪽마스크)으로 잘라서 그림
+   - 레이어 (아래 → 위): 방 배경 · 두두 · 사도 · 탁자 · 케이크 · 하트(100·MAX) · BG_앞 · 리본
+     BG_앞 = 가운데가 뚫린 앞판. 뚫린 모양이 그대로 카드 창이 됨 (밖으로 나간 내용은 앞판이 가림)
    - 표정·점수는 결과 화면 데이터 그대로 (점수 다시 계산하지 않음)
    - 내보내기: 모바일(터치) → 미리보기 + [이미지 저장] 버튼(누르는 순간 공유 시트 → 안 되면 다운로드) · 길게 눌러 저장
                PC → 다운로드 / 안 되면 새 창 / 그것도 막히면 미리보기
@@ -57,7 +57,7 @@
 
     return {
       cc: cc, hearts: !!r.hearts,
-      srcs: { front: f('front'), room: f('room'), mask: f('mask'), ribbon: f('ribbon'), table: f('table'),
+      srcs: { front: f('front'), room: f('room'), ribbon: f('ribbon'), table: f('table'),
               heart: f('heart'), dudu: dudu.src, target: target.src },
       dudu: dudu, target: target, cake: cake
     };
@@ -87,7 +87,10 @@
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
 
-      // 1) 리본 안쪽 내용: 방 → 두두 → 사도 → 탁자 → 케이크 → 하트
+      // 0) 바탕색 (어떤 레이어에도 덮이지 않는 픽셀이 투명 구멍으로 남지 않도록)
+      ctx.fillStyle = C.backColor;
+      ctx.fillRect(0, 0, C.width, C.height);
+      // 1) 안쪽 내용: 방 → 두두 → 사도 → 탁자 → 케이크 → 하트
       draw(ctx, im.room, cc.roomBg);
       ctx.save();
       ctx.setTransform.apply(ctx, cc.dudu.transform);
@@ -97,14 +100,9 @@
       draw(ctx, im.table, cc.table);
       p.cake.forEach(function (l, i) { draw(ctx, cakeImgs[i], l); });
       if (p.hearts) draw(ctx, im.heart, cc.hearts);
-      // 2) 리본 안쪽 모양으로 자르기
-      ctx.globalCompositeOperation = 'destination-in';
-      ctx.drawImage(im.mask, 0, 0, C.width, C.height);
-      // 3) 맨 아래 바탕 (BG_앞) 을 뒤에 깔기
-      ctx.globalCompositeOperation = 'destination-over';
+      // 2) 앞쪽 배경 (BG_앞): 가운데가 뚫린 판을 위에 덮어, 뚫린 모양 밖으로 나간 내용을 가림
       ctx.drawImage(im.front, 0, 0, C.width, C.height);
-      // 4) 리본 프레임 맨 위
-      ctx.globalCompositeOperation = 'source-over';
+      // 3) 리본 프레임 맨 위
       draw(ctx, im.ribbon, cc.ribbon);
 
       return new Promise(function (resolve, reject) {
