@@ -123,11 +123,16 @@
     return !!(global.matchMedia && global.matchMedia('(pointer: coarse)').matches);
   }
 
-  function shareFile(blob, name) {
+  /* 공유할 파일 (미리보기를 열 때 한 번만 만들어 둠). 공유 불가 기기면 null */
+  function shareableFile(blob, name) {
     if (!navigator.share || !navigator.canShare || typeof File !== 'function') return null;
-    var file;
-    try { file = new File([blob], name, { type: 'image/png' }); } catch (e) { return null; }
-    try { if (!navigator.canShare({ files: [file] })) return null; } catch (e) { return null; }
+    try {
+      var file = new File([blob], name, { type: 'image/png' });
+      return navigator.canShare({ files: [file] }) ? file : null;
+    } catch (e) { return null; }
+  }
+
+  function shareFile(file) {
     return navigator.share({ files: [file] }).then(function () { return 'shared'; }, function (e) {
       if (e && e.name === 'AbortError') return 'cancelled';     // 사용자가 공유 창을 닫음
       throw e;
@@ -146,9 +151,15 @@
   }
 
   /* 카드 미리보기 (화면 전체, 축소된 스테이지 밖에 실제 크기로)
-     [이미지 저장] = 이 버튼을 누른 순간 공유 시트 (사진에 저장) → 안 되면 다운로드 → 안 되면 길게 눌러 저장 안내 */
+     [이미지 저장] = 이 버튼을 누른 순간 공유 시트 (사진에 저장) → 안 되면 다운로드 → 안 되면 길게 눌러 저장 안내
+     열려 있는 동안 뒤의 게임 화면은 숨김 (display:none → 캐릭터 애니메이션 WebP · 반짝이 · 하트 애니메이션 정지)
+       휴대폰에서 공유 시트가 뜰 때 뒤 화면이 계속 움직여 버벅이던 문제 대응. 닫으면 그대로 다시 표시 */
   function preview(stage, blob, name, onClose) {
     var url = URL.createObjectURL(blob);
+    var file = shareableFile(blob, name);
+    var sharing = false;
+    var root = document.documentElement;
+    root.classList.add('is-card-preview');
     var wrap = document.createElement('div');
     wrap.className = 'card-preview';
     wrap.setAttribute('role', 'dialog');
@@ -158,18 +169,24 @@
                      '<p class="card-preview__hint">이미지를 길게 눌러 저장할 수도 있어요</p>' +
                      '<button type="button" class="card-preview__close" aria-label="닫기">×</button>';
     wrap.querySelector('img').src = url;
-    function close() { wrap.remove(); URL.revokeObjectURL(url); if (onClose) onClose(); }
+    var hint = wrap.querySelector('.card-preview__hint');
+    function say(text) { hint.textContent = text; }        // 미리보기 안 안내 (뒤 화면은 숨겨져 있으므로)
+    function close() {
+      wrap.remove(); URL.revokeObjectURL(url); file = null;
+      root.classList.remove('is-card-preview');
+      if (onClose) onClose();
+    }
     function save() {
-      var p = shareFile(blob, name);
-      if (p) {
-        p.catch(function (e) {
+      if (sharing) return;                                 // 공유 시트가 뜨는 중 연속 탭 방지
+      if (file) {
+        sharing = true;
+        shareFile(file).catch(function (e) {
           console.warn('[result-card] share', e);
-          if (!download(url, name)) toast(stage, '이미지를 길게 눌러 저장해 주세요');
-        });
+          if (!download(url, name)) say('이미지를 길게 눌러 저장해 주세요');
+        }).then(function () { sharing = false; });
         return;
       }
-      if (download(url, name)) toast(stage, '결과 카드를 저장했어요');
-      else toast(stage, '이미지를 길게 눌러 저장해 주세요');
+      say(download(url, name) ? '결과 카드를 저장했어요' : '이미지를 길게 눌러 저장해 주세요');
     }
     wrap.addEventListener('click', function (e) {
       e.stopPropagation();

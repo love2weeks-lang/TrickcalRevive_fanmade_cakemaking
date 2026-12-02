@@ -169,12 +169,14 @@
   transition: opacity 0.25s ease-out, transform 0.25s ease-out;
 }
 .card-toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
-/* 미리보기는 스테이지(1920×1080 축소) 밖, 화면 전체에 실제 크기로 (휴대폰에서도 크게 보이도록) */
+/* 미리보기는 스테이지(1920×1080 축소) 밖, 화면 전체에 실제 크기로 (휴대폰에서도 크게 보이도록)
+   열려 있는 동안 뒤 게임 화면은 숨겨 애니메이션을 멈춤 (공유 시트가 뜰 때 버벅임 방지) */
+html.is-card-preview .viewport { display: none; }
 .card-preview {
   position: fixed; inset: 0; z-index: 1000;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.2vh;
   padding: 16px; box-sizing: border-box;
-  background: rgba(0, 0, 0, 0.78); cursor: default;
+  background: #1c0b0d; cursor: default;
   font-family: inherit;
 }
 .card-preview__img {
