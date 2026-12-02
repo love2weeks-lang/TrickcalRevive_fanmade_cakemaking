@@ -28,7 +28,7 @@
   top: 50%;
   width: 1920px;
   height: 1080px;
-  transform: translate(-50%, -50%) scale(var(--stage-scale, 1));
+  transform: translate(-50%, -50%) rotate(var(--stage-rotate, 0deg)) scale(var(--stage-scale, 1));
   transform-origin: 50% 50%;
 }
 .loading__canvas > * { position: absolute; }

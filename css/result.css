@@ -179,6 +179,30 @@ html.is-card-preview .viewport { display: none; }
   background: #1c0b0d; cursor: default;
   font-family: inherit;
 }
+/* 휴대폰 세로(게임을 90° 돌려 보는 중): 미리보기도 같이 돌려, 폰을 가로로 눕힌 채 똑바로 보이게 */
+html.is-rotated .card-preview {
+  inset: auto; left: 50%; top: 50%;
+  width: 100vh; height: 100vw;
+  width: 100dvh; height: 100dvw;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+/* 가로로 보는 미리보기 (돌린 화면 · 폰을 실제로 가로로 돌린 화면): 카드 옆에 버튼 → 카드를 크게 */
+html.is-rotated .card-preview {
+  display: grid; grid-template-columns: auto auto; align-content: center; justify-content: center;
+  column-gap: 28px; row-gap: 12px;
+}
+html.is-rotated .card-preview__img { grid-row: 1 / span 2; max-width: none; max-height: calc(100vw - 40px); max-height: calc(100dvw - 40px); }
+html.is-rotated .card-preview__save { align-self: end; }
+html.is-rotated .card-preview__hint { align-self: start; max-width: 200px; }
+@media (orientation: landscape) and (pointer: coarse) {
+  html:not(.is-rotated) .card-preview {
+    display: grid; grid-template-columns: auto auto; align-content: center; justify-content: center;
+    column-gap: 28px; row-gap: 12px;
+  }
+  html:not(.is-rotated) .card-preview__img { grid-row: 1 / span 2; max-width: none; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); }
+  html:not(.is-rotated) .card-preview__save { align-self: end; }
+  html:not(.is-rotated) .card-preview__hint { align-self: start; max-width: 200px; }
+}
 .card-preview__img {
   display: block; max-width: 100%; max-height: calc(100% - 130px); width: auto; height: auto;
   border-radius: 10px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);

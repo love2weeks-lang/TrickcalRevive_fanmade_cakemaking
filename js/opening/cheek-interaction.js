@@ -47,7 +47,8 @@
 
   /* 화면 px → 캔버스 px 배율 */
   CheekInteraction.prototype._scale = function () {
-    return this.stage.getBoundingClientRect().width / 1920 || 1;
+    var r = this.stage.getBoundingClientRect();          // 휴대폰 세로(90° 돌린 화면)에서도 맞도록 긴 변 기준
+    return Math.max(r.width, r.height) / 1920 || 1;
   };
 
   CheekInteraction.prototype._onDown = function (e) {

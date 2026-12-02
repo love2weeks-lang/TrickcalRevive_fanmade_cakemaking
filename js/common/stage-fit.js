@@ -5,12 +5,21 @@
    .viewport 에 다음 CSS 변수를 갱신합니다.
      --stage-scale : 현재 배율
      --stage-top   : 화면에서 캔버스 상단 y(px)  → 레터박스 색 경계 계산용
+     --stage-rotate: 0deg | 90deg (휴대폰 세로일 때 화면을 돌려 가로로 표시, html.is-rotated)
    ========================================================= */
 (function (global) {
   'use strict';
 
   var DESIGN_W = 1920;
   var DESIGN_H = 1080;
+
+  /* 휴대폰·태블릿(터치)을 세로로 들고 있으면 게임 화면을 90° 돌려 꽉 채움
+     → 폰을 가로로 눕히면 바로 가로 화면 (폰의 '화면 회전 잠금' 이 켜져 있어도 동작)
+     폰을 실제로 가로로 돌려 화면이 가로가 되면 돌리지 않고 그대로 표시 */
+  function isRotated() {
+    var touch = !!(global.matchMedia && global.matchMedia('(pointer: coarse)').matches);
+    return touch && window.innerHeight > window.innerWidth;
+  }
 
   function init(options) {
     var stage = options.stage;
@@ -20,15 +29,20 @@
     function fit() {
       var vw = window.innerWidth;
       var vh = window.innerHeight;
+      var rotated = isRotated();
+      if (rotated) { var t = vw; vw = vh; vh = t; }      // 돌려 그릴 때는 가로·세로를 바꿔 배율 계산
       var sx = vw / DESIGN_W;
       var sy = vh / DESIGN_H;
       var scale = fitMode === 'cover' ? Math.max(sx, sy) : Math.min(sx, sy);
       viewport.style.setProperty('--stage-scale', scale);
       viewport.style.setProperty('--stage-top', ((vh - DESIGN_H * scale) / 2) + 'px');
+      viewport.style.setProperty('--stage-rotate', rotated ? '90deg' : '0deg');
+      document.documentElement.classList.toggle('is-rotated', rotated);
     }
 
     fit();
     window.addEventListener('resize', fit);
+    window.addEventListener('orientationchange', function () { setTimeout(fit, 250); });   // 일부 iOS 는 resize 가 늦음
     return { fit: fit };
   }
 
@@ -78,5 +92,5 @@
     if (e.persisted) global.location.reload();
   });
 
-  global.StageFit = { init: init, waitForImage: waitForImage, preload: preload, whenReady: whenReady, DESIGN_W: DESIGN_W, DESIGN_H: DESIGN_H };
+  global.StageFit = { init: init, isRotated: isRotated, waitForImage: waitForImage, preload: preload, whenReady: whenReady, DESIGN_W: DESIGN_W, DESIGN_H: DESIGN_H };
 })(window);
