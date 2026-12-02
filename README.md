@@ -30,6 +30,7 @@ python -m http.server 5173
 | `css/`, `js/` | 화면별 스타일·스크립트 (`js/common` 공통, `js/cake` 케이크 단계, `js/result` 결과) |
 | `@…/` | 화면별 이미지 리소스 |
 | `assets/anim/` | 캐릭터 Idle 애니메이션 (WebP) |
+| `assets/audio/` | BGM(`bgm_christmas.mp3`) · 재료 선택 효과음(`sfx_select.mp3`) — 연결·음량은 `js/common/sound.js` |
 | `tools/` | 개발용 도구 (애니메이션 생성 등, 게임 실행에는 필요 없음) |
 
 원본 PSD·시안 이미지(JPG)·참고 영상은 `.gitignore` 로 저장소에서 제외했습니다.

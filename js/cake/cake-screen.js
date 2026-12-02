@@ -152,6 +152,7 @@
           animator.setPose('idle');
           stage.classList.add('is-ready');            // 어떤 경우에도 화면은 표시
           cheek.setEnabled(true);
+          if (global.Sound) global.Sound.prepareSelect();   // 재료 선택 효과음(23KB)만 화면 표시 후 받아 둠
           animator.prepare(['cheekHolding', 'cheekAfter', 'joy']).then(function () {
             var rest = Array.prototype.filter.call(stage.querySelectorAll('img[data-src]'), function (img) {
               return !$('character').contains(img) && !img.getAttribute('src');
@@ -184,7 +185,9 @@
       return true;
     }
     function pick(id) {
-      if (select(id) && options.onPick) options.onPick(id);
+      var changed = select(id);
+      if (changed && options.onPick) options.onPick(id);
+      return changed;
     }
 
     items.forEach(function (c, i) {
@@ -197,7 +200,8 @@
       btn.style.top = c.y + 'px';
       options.fill(btn, c);
       btn.addEventListener('click', function () {
-        if (!options.cheek.isBusy()) pick(c.id);
+        // 효과음: 재료를 직접 클릭·터치해 선택이 실제로 바뀌었을 때만 (같은 재료 재클릭 · 저장값 복원 · 방향키는 무음)
+        if (!options.cheek.isBusy() && pick(c.id) && global.Sound) global.Sound.playSelect();
       });
       btn.addEventListener('keydown', function (e) {       // 2열 격자 방향키 이동
         var step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -2, ArrowDown: 2 }[e.key];

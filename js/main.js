@@ -36,6 +36,7 @@
     leaving = true;
     startBtn.classList.add('is-pressed');
     GameState.reset();                       // 새 게임: 이전 선택값 초기화
+    if (window.Sound) Sound.startBgm();      // BGM 시작 (클릭 안에서 호출해야 자동재생 제한에 걸리지 않음)
     document.dispatchEvent(new CustomEvent('game:start'));
     leaveTimer = setTimeout(function () {
       if (CONFIG.nextScreenUrl) window.location.href = CONFIG.nextScreenUrl;
