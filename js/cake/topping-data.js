@@ -53,6 +53,14 @@
     })[0] || null;
   };
 
+  /* 토핑 화면에 들어가자마자 보일 이미지 (생크림 화면에서 미리 받아 둠)
+     화면 UI + 처음 선택될 토핑(이미 고른 값 또는 기본값)의 토핑·정보 이미지. 나머지 7종은 토핑 화면에서 하나씩 */
+  Cake.toppingStartUrls = function () {
+    var saved = global.GameState && GameState.get().selectedToppingId;
+    var t = Cake.findTopping(saved) || Cake.findTopping(Cake.TOPPING_CONFIG.initialToppingId);
+    return [DIR + '토핑을골라주세요.webp', DIR + '토핑팔레트.webp', t.overlay.src, t.select.src, t.check];
+  };
+
   Cake.toppingImageUrls = function () {
     var urls = ['토핑을골라주세요.webp', '토핑팔레트.webp', '화살표_left_hover.webp', '화살표_right_hover.webp']
       .map(function (f) { return DIR + f; });

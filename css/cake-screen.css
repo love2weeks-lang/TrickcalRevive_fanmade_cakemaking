@@ -21,7 +21,10 @@
 .desk { left: 0; top: 661px; width: 1920px; height: 419px; }
 .cake { left: 699px; top: 400px; width: 524px; height: 436px; pointer-events: none; isolation: isolate; }
 
-.stage:not(.is-ready) > *:not(.bg):not(.desk) { opacity: 0; pointer-events: none; }
+/* 필수 이미지(배경 · 케이크 · 캐릭터 · UI)가 모두 준비될 때까지 화면 전체를 숨겼다가 한 번에 표시
+   → 배경만 먼저 보이고 케이크가 늦게 나타나는 미완성 화면이 보이지 않음 (페이드 없음) */
+.stage:not(.is-ready) { opacity: 0; }       /* visibility 는 자식이 visible 로 덮어쓸 수 있어 opacity 사용 */
+.stage:not(.is-ready) * { pointer-events: none; }
 
 /* ---------- 선택 버튼 ---------- */
 .palette-btn { position: absolute; width: 127px; height: 132px; pointer-events: auto; }

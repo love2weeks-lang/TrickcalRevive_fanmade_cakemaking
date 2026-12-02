@@ -50,6 +50,19 @@
     decoration('08', '나뭇잎',          '나뭇잎',       '08_나뭇잎',   { 1: [708, 664, 509, 119], 2: [830, 460, 270, 86] })
   ];
 
+  /* 장식 화면에 들어가자마자 보일 이미지 (토핑 화면에서 미리 받아 둠)
+     화면 UI(제목 · 장식 버튼 8개) + 처음 선택될 장식의 모든 레이어 · 정보 이미지. 나머지 장식 레이어는 장식 화면에서 하나씩 */
+  Cake.decorationStartUrls = function () {
+    var saved = global.GameState && GameState.get().selectedDecorationId;
+    var d = Cake.decorations.filter(function (x) { return x.id === saved; })[0] ||
+            Cake.decorations.filter(function (x) { return x.id === Cake.DECORATION_CONFIG.initialDecorationId; })[0];
+    var urls = [DIR + '장식을골라주세요.webp'];
+    Cake.decorations.forEach(function (x) { urls.push(x.base); });
+    urls.push(d.check, d.select.src);
+    d.layers.forEach(function (l) { urls.push(l.src); });
+    return urls;
+  };
+
   Cake.decorationImageUrls = function () {
     var urls = [DIR + '장식을골라주세요.webp', '@토핑선택/화살표_left_hover.webp', '@토핑선택/화살표_right_hover.webp'];
     ['BG.webp', '책상.webp', '화살표_left.webp', '화살표_right.webp'].forEach(function (f) { urls.push('@생크림선택/' + f); });

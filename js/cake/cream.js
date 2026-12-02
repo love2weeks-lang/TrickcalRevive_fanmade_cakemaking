@@ -26,12 +26,28 @@
     if (typeof Cake.onCreamConfirm === 'function') Cake.onCreamConfirm(state);
   });
 
-  // 케이크·정보 이미지는 8장을 같은 자리에 미리 겹쳐 두고 표시만 바꿈 (src 교체 없음 → 깜빡임 없음)
+  // 케이크·정보 이미지는 8장의 자리를 같은 곳에 겹쳐 두고 표시만 바꿈 (src 교체 없음 → 깜빡임 없음)
+  // 주소는 선택된 것만 먼저 지정, 나머지는 화면 표시 후 하나씩 (cake-screen.js start)
   Cake.creams.forEach(function (c) {
-    cakes[c.id] = $('cake').appendChild(Cake.image(c.cake, 524, 436));
-    infos[c.id] = $('info').appendChild(Cake.image(c.select, 687, 185));
+    cakes[c.id] = $('cake').appendChild(Cake.lazyImage(c.cake, 524, 436));
+    infos[c.id] = $('info').appendChild(Cake.lazyImage(c.select, 687, 185));
     infos[c.id].alt = '선택한 생크림: ' + c.name + ', STEP 1/3';
   });
+  var shownId = null, wantId = null;
+
+  /* 선택한 생크림 표시: 새 이미지가 준비될 때까지 지금 케이크를 그대로 두었다가, 준비되면 같은 순간에 교체 */
+  function showCream(id) {
+    wantId = id;
+    return Promise.all([Cake.loadImage(cakes[id]), Cake.loadImage(infos[id])]).then(function () {
+      if (wantId !== id || shownId === id) return;
+      var first = shownId === null;            // 화면 진입 시 첫 표시는 페이드 없이 바로
+      shownId = id;
+      Cake.creams.forEach(function (c) {
+        Cake.toggleActive(cakes[c.id], c.id === id, first);
+        Cake.toggleActive(infos[c.id], c.id === id, first);
+      });
+    });
+  }
 
   var palette = Cake.createPalette({
     container: $('palette'),
@@ -42,10 +58,7 @@
       btn.appendChild(Cake.image(c.check, c.w, c.h, 'color-img color-img--on'));
     },
     onSelect: function (id) {
-      Cake.creams.forEach(function (c) {
-        cakes[c.id].classList.toggle('is-active', c.id === id);
-        infos[c.id].classList.toggle('is-active', c.id === id);
-      });
+      showCream(id);
       GameState.update({ selectedCreamId: id });
       document.dispatchEvent(new CustomEvent('cream:change', { detail: { creamId: id } }));
     },
@@ -55,5 +68,6 @@
   var saved = GameState.get().selectedCreamId;
   palette.select(palette.has(saved) ? saved : CFG.initialCreamId);
 
-  screen.start(Cake.creamImageUrls().concat(apostle.bubble));
+  // 다음 단계(토핑)에서 바로 보일 이미지: 토핑 화면 UI + 처음 선택될 토핑
+  screen.start(Cake.toppingStartUrls ? Cake.toppingStartUrls() : []);
 })(window);

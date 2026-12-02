@@ -52,19 +52,36 @@
   toppingImg.style.top = o.y + 'px';
   $('toppingLayer').appendChild(toppingImg);
 
-  /* 장식 8종: 실제로 있는 레이어만 만들어 제자리에 미리 겹쳐 두고 표시만 바꿈 */
+  /* 장식 8종: 실제로 있는 레이어만 만들어 제자리에 미리 겹쳐 두고 표시만 바꿈
+     주소는 선택된 장식(모든 레이어)만 먼저 지정, 나머지는 화면 표시 후 하나씩 (cake-screen.js start) */
   Cake.decorations.forEach(function (d) {
     groups[d.id] = d.layers.map(function (l) {
-      var img = Cake.image(l.src, l.w, l.h, 'deco');
+      var img = Cake.lazyImage(l.src, l.w, l.h, 'deco');
       img.style.left = l.x + 'px';
       img.style.top = l.y + 'px';
       return LAYER_BOX[l.level].appendChild(img);
     });
-    var info = Cake.image(d.select.src, d.select.w, d.select.h);
+    var info = Cake.lazyImage(d.select.src, d.select.w, d.select.h);
     info.alt = '선택한 장식: ' + d.name + ', STEP 3/3';
     info.style.top = (d.select.y - 873) + 'px';
     infos[d.id] = $('info').appendChild(info);
   });
+  var shownId = null, wantId = null;
+
+  /* 선택한 장식 표시: 그 장식의 모든 레이어가 준비된 뒤 한꺼번에 교체 (생크림·토핑 레이어는 건드리지 않음) */
+  function showDecoration(id) {
+    wantId = id;
+    return Promise.all(groups[id].concat(infos[id]).map(Cake.loadImage)).then(function () {
+      if (wantId !== id || shownId === id) return;
+      var first = shownId === null;
+      shownId = id;
+      Cake.decorations.forEach(function (d) {
+        var on = d.id === id;
+        groups[d.id].forEach(function (img) { Cake.toggleActive(img, on, first); });
+        Cake.toggleActive(infos[d.id], on, first);
+      });
+    });
+  }
 
   var palette = Cake.createPalette({
     container: $('palette'),
@@ -75,11 +92,7 @@
       btn.appendChild(Cake.image(d.check, 127, 132, 'check-img'));
     },
     onSelect: function (id) {
-      Cake.decorations.forEach(function (d) {
-        var on = d.id === id;
-        groups[d.id].forEach(function (img) { img.classList.toggle('is-active', on); });
-        infos[d.id].classList.toggle('is-active', on);
-      });
+      showDecoration(id);
       GameState.update({ selectedDecorationId: id });
       document.dispatchEvent(new CustomEvent('decoration:change', { detail: { decorationId: id } }));
     }
@@ -89,5 +102,6 @@
   var saved = GameState.get().selectedDecorationId;
   palette.select(palette.has(saved) ? saved : CFG.initialDecorationId);
 
-  screen.start(Cake.decorationImageUrls().concat(cream.cake, o.src));
+  // 다음 단계(결과)는 Safari 메모리를 고려해 결과 화면에서 단계별로 받음 → 여기서는 미리 받지 않음
+  screen.start([]);
 })(window);
