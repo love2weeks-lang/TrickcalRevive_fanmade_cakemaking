@@ -39,7 +39,8 @@
       stage: this.stage,
       animator: this.animator,
       dragThreshold: CONFIG.cheek.dragThreshold,
-      afterDuration: CONFIG.cheek.afterDuration
+      afterDuration: CONFIG.cheek.afterDuration,
+      onGrab: this.hideCheekTip.bind(this),
       // onStretch: 볼 레이어 리소스가 생기면 여기서 드래그 거리만큼 볼을 늘리는 렌더러 연결
     });
 
@@ -86,6 +87,12 @@
     var urls = [scene.dialogue];
     if (scene.choice) urls.push(scene.choice.off, scene.choice.on);
     return Promise.all([StageFit.preload(urls), this.animator.prepare([scene.pose])]);
+  };
+
+  /* 'TIP : 볼을 잡고 당겨보세요!' — 처음 볼을 잡을 때까지 깜빡이며 표시, 잡으면 사라지고 다시 나오지 않음 */
+  OpeningStory.prototype.hideCheekTip = function () {
+    var tip = this.stage.querySelector('#cheekTip');
+    if (tip && !tip.classList.contains('is-gone')) tip.classList.add('is-gone');
   };
 
   /* 단계별 로딩: 첫 장면에 필요한 것만 받고 시작 → 나머지는 쓰일 순서대로 뒤에서 받기 */
@@ -170,6 +177,7 @@
     this.finished = true;
     this.locked = true;
     this.cheek.setEnabled(false);
+    this.hideCheekTip();
     this.stage.classList.add('is-finished');
     document.dispatchEvent(new CustomEvent('opening:complete', { detail: { reason: reason } }));
     if (CONFIG.nextScreenUrl) this.playOpeningToSelectTransition(CONFIG.nextScreenUrl);

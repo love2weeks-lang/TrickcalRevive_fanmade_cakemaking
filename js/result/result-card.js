@@ -3,7 +3,8 @@
    - 레이어 (아래 → 위): BG_앞 · 방 배경 · 두두 · 사도 · 탁자 · 케이크 · 하트(100·MAX) · 리본
      방 배경~하트는 리본 안쪽(안쪽마스크)으로 잘라서 그림
    - 표정·점수는 결과 화면 데이터 그대로 (점수 다시 계산하지 않음)
-   - 내보내기: 모바일(터치) + 파일 공유 지원 → 공유 시트 / 아니면 다운로드 / 그것도 안 되면 새 창 · 화면 안 미리보기
+   - 내보내기: 모바일(터치) → 미리보기 + [이미지 저장] 버튼(누르는 순간 공유 시트 → 안 되면 다운로드) · 길게 눌러 저장
+               PC → 다운로드 / 안 되면 새 창 / 그것도 막히면 미리보기
    - Blob URL 은 쓰고 나면 해제, 실패하면 안내 문구
    좌표 · 파일: js/result/card-data.js (Result.CARD)
    ========================================================= */
@@ -115,19 +116,23 @@
     });
   };
 
-  /* ---------- 내보내기 ---------- */
-  function preferShare() {
+  /* ---------- 내보내기 ----------
+     모바일(터치): 카드를 만드는 동안(약 1초) 탭의 '사용자 동작' 이 끝나 iOS 가 공유를 거절하고,
+     iOS 크롬은 blob 다운로드 · 새 창을 '지원하지 않는 형식' 으로 처리함
+     → 카드를 미리보기로 띄우고, 그 안의 [이미지 저장] 버튼을 누르는 순간 바로 공유 시트를 엶 (길게 눌러 저장도 가능)
+     PC: 바로 다운로드 */
+  function isMobile() {
     return !!(global.matchMedia && global.matchMedia('(pointer: coarse)').matches);
   }
 
-  function tryShare(blob, name) {
-    if (!preferShare() || !navigator.share || !navigator.canShare || typeof File !== 'function') return Promise.resolve(false);
+  function shareFile(blob, name) {
+    if (!navigator.share || !navigator.canShare || typeof File !== 'function') return null;
     var file;
-    try { file = new File([blob], name, { type: 'image/png' }); } catch (e) { return Promise.resolve(false); }
-    if (!navigator.canShare({ files: [file] })) return Promise.resolve(false);
+    try { file = new File([blob], name, { type: 'image/png' }); } catch (e) { return null; }
+    try { if (!navigator.canShare({ files: [file] })) return null; } catch (e) { return null; }
     return navigator.share({ files: [file] }).then(function () { return 'shared'; }, function (e) {
       if (e && e.name === 'AbortError') return 'cancelled';     // 사용자가 공유 창을 닫음
-      return false;                                             // 권한 등 실패 → 다운로드로
+      throw e;
     });
   }
 
@@ -142,22 +147,39 @@
     return true;
   }
 
-  /* 새 창 열기도 막히면 화면 안에 이미지를 띄워 길게 눌러 저장 */
-  function preview(stage, url, onClose) {
+  /* 카드 미리보기 (화면 전체, 축소된 스테이지 밖에 실제 크기로)
+     [이미지 저장] = 이 버튼을 누른 순간 공유 시트 (사진에 저장) → 안 되면 다운로드 → 안 되면 길게 눌러 저장 안내 */
+  function preview(stage, blob, name, onClose) {
+    var url = URL.createObjectURL(blob);
     var wrap = document.createElement('div');
     wrap.className = 'card-preview';
     wrap.setAttribute('role', 'dialog');
     wrap.setAttribute('aria-label', '결과 카드');
-    wrap.innerHTML = '<img alt="결과 카드"><p>이미지를 길게 누르거나 오른쪽 클릭해서 저장해 주세요</p>' +
+    wrap.innerHTML = '<img class="card-preview__img" alt="결과 카드">' +
+                     '<button type="button" class="card-preview__save">이미지 저장</button>' +
+                     '<p class="card-preview__hint">이미지를 길게 눌러 저장할 수도 있어요</p>' +
                      '<button type="button" class="card-preview__close" aria-label="닫기">×</button>';
     wrap.querySelector('img').src = url;
-    function close() { wrap.remove(); onClose(); }
+    function close() { wrap.remove(); URL.revokeObjectURL(url); if (onClose) onClose(); }
+    function save() {
+      var p = shareFile(blob, name);
+      if (p) {
+        p.catch(function (e) {
+          console.warn('[result-card] share', e);
+          if (!download(url, name)) toast(stage, '이미지를 길게 눌러 저장해 주세요');
+        });
+        return;
+      }
+      if (download(url, name)) toast(stage, '결과 카드를 저장했어요');
+      else toast(stage, '이미지를 길게 눌러 저장해 주세요');
+    }
     wrap.addEventListener('click', function (e) {
       e.stopPropagation();
       if (e.target === wrap || e.target.closest('.card-preview__close')) close();
+      else if (e.target.closest('.card-preview__save')) save();
     });
-    stage.appendChild(wrap);
-    wrap.querySelector('.card-preview__close').focus({ preventScroll: true });   // 축소된 화면이 스크롤되지 않도록
+    document.body.appendChild(wrap);
+    wrap.querySelector('.card-preview__save').focus({ preventScroll: true });   // 축소된 화면이 스크롤되지 않도록
   }
 
   function toast(stage, text) {
@@ -195,15 +217,13 @@
     }
 
     return Result.renderCard(screen.data, screen.ch).then(function (blob) {
-      return tryShare(blob, name).then(function (shared) {
-        if (shared) return;
-        url = URL.createObjectURL(blob);
-        if (download(url, name)) { toast(stage, '결과 카드를 저장했어요'); revokeLater(10000); return; }
-        var win = global.open(url, '_blank');
-        if (win) { revokeLater(60000); return; }
-        var u = url; url = null;
-        preview(stage, u, function () { URL.revokeObjectURL(u); });
-      });
+      if (isMobile()) { preview(stage, blob, name); return; }
+      url = URL.createObjectURL(blob);
+      if (download(url, name)) { toast(stage, '결과 카드를 저장했어요'); revokeLater(10000); return; }
+      var win = global.open(url, '_blank');
+      if (win) { revokeLater(60000); return; }
+      URL.revokeObjectURL(url); url = null;
+      preview(stage, blob, name);
     }).catch(function (e) {
       console.error('[result-card]', e);
       if (url) { URL.revokeObjectURL(url); url = null; }

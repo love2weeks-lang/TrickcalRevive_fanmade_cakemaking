@@ -19,6 +19,7 @@
     this.holdingPose = options.holdingPose || 'cheekHolding';
     this.afterPose = options.afterPose || 'cheekAfter';
     this.onStretch = options.onStretch || function () {};
+    this.onGrab = options.onGrab || function () {};    // 볼을 잡은 순간 (안내 문구 숨김 등)
 
     this.state = 'idle';
     this.enabled = false;
@@ -59,6 +60,7 @@
     this.start = { x: e.clientX, y: e.clientY };
     this._cancelAfter();
     this.state = 'pressed';
+    this.onGrab();
   };
 
   CheekInteraction.prototype._onMove = function (e) {

@@ -101,6 +101,22 @@
 .stage.is-finished .skip-btn,
 .stage.is-finished .cheek-hit { pointer-events: none; }
 
+/* ---------- 안내 문구 (오프닝.jpg 측정 위치) : 볼을 처음 잡을 때까지 깜빡임 → 잡으면 사라짐 ---------- */
+.cheek-tip {
+  position: absolute; left: 273px; top: 554px; width: 428px; height: 80px;
+  pointer-events: none;              /* 볼 · 대사창 클릭을 가리지 않음 */
+  opacity: 0;
+}
+.stage.is-ready .cheek-tip { animation: cheek-tip-blink 1.2s ease-in-out infinite; }
+.stage.is-ready .cheek-tip.is-gone,
+.stage.is-finished .cheek-tip { animation: none; opacity: 0; transition: opacity 0.25s ease-out; }
+@keyframes cheek-tip-blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.25; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .choice-btn__img { transition: none; }
+  .stage.is-ready .cheek-tip { animation: none; opacity: 1; }      /* 깜빡임 없이 표시 */
+  .stage.is-ready .cheek-tip.is-gone { opacity: 0; }
 }

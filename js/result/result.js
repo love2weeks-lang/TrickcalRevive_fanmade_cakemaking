@@ -322,7 +322,7 @@
     });
     document.addEventListener('keydown', function (e) {
       if (e.repeat || (e.key !== 'Enter' && e.key !== ' ')) return;
-      if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.result-btn')) return;
+      if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.result-btn, .card-preview')) return;
       e.preventDefault();
       self.advance();
     });

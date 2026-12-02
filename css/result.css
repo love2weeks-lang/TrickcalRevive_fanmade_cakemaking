@@ -169,17 +169,31 @@
   transition: opacity 0.25s ease-out, transform 0.25s ease-out;
 }
 .card-toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
+/* 미리보기는 스테이지(1920×1080 축소) 밖, 화면 전체에 실제 크기로 (휴대폰에서도 크게 보이도록) */
 .card-preview {
-  position: absolute; inset: 0; z-index: 70;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
-  background: rgba(0, 0, 0, 0.72); cursor: default;
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.2vh;
+  padding: 16px; box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.78); cursor: default;
+  font-family: inherit;
 }
-.card-preview img { height: 900px; width: auto; border-radius: 12px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); -webkit-touch-callout: default; user-select: auto; }
-.card-preview p { margin: 0; color: #fff; font-size: 32px; font-weight: 700; }
+.card-preview__img {
+  display: block; max-width: 100%; max-height: calc(100% - 130px); width: auto; height: auto;
+  border-radius: 10px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  -webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto;   /* 길게 눌러 저장 */
+}
+.card-preview__save {
+  flex: none; min-width: 200px; padding: 12px 28px;
+  border: 3px solid #8a2c2c; border-radius: 999px;
+  background: #fff8ee; color: #8a2c2c; font: inherit; font-size: 18px; font-weight: 800;
+  cursor: pointer;
+}
+.card-preview__save:active { transform: scale(0.97); }
+.card-preview__hint { flex: none; margin: 0; color: #fff; font-size: 14px; opacity: 0.85; }
 .card-preview__close {
-  position: absolute; right: 40px; top: 30px; width: 90px; height: 90px;
+  position: absolute; right: 12px; top: 12px; width: 44px; height: 44px;
   border: 0; border-radius: 50%; background: #fff8ee; color: #5a3a2a;
-  font-size: 60px; line-height: 1; cursor: pointer;
+  font-size: 30px; line-height: 1; cursor: pointer;
 }
 
 @keyframes pop-in {
