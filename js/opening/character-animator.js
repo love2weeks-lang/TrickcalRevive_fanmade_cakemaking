@@ -160,6 +160,25 @@
     return Promise.all(els.map(loadEl));
   };
 
+  /* 다시 쓰지 않을 포즈의 이미지를 내려놓음 (메모리 해제)
+     숨기기(display:none)만 해서는 브라우저가 한 번 재생한 애니메이션 WebP 를 계속 들고 있을 수 있음
+     → src 를 비워 브라우저가 버릴 수 있게 함. 다시 필요하면 prepare 로 다시 받음 (화면에 보이는 것은 그대로)
+     keep: 남겨 둘 포즈 이름들. 지금 보이는 포즈 · 기본 포즈 · 임시 포즈는 항상 남김 */
+  CharacterAnimator.prototype.release = function (keep) {
+    var self = this;
+    var busy = [this.basePose, this.overridePose, this._pendingBase, this._pendingOverride, this.shownAnim, this.shownPose];
+    Object.keys(this.poses).forEach(function (name) {
+      if (keep.indexOf(name) >= 0 || busy.indexOf(name) >= 0) return;
+      var els = self.frameEls[name].concat(self.animEls[name] ? [self.animEls[name]] : []);
+      els.forEach(function (el) {
+        if (!el.getAttribute('src') || el.classList.contains('is-shown') || el.classList.contains('is-dissolving')) return;
+        el.removeAttribute('src');
+        el._ready = null;
+        delete el.dataset.loaded;
+      });
+    });
+  };
+
   /* 포즈 준비에 필요한 이미지 주소 (다른 로딩 진행률에 포함할 때) */
   CharacterAnimator.prototype.urlsFor = function (names) {
     var self = this, urls = [];

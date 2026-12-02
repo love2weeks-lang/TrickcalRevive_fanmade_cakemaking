@@ -171,6 +171,7 @@
     this._updateCheeks({ dudu: s.dudu, target: s.target });     // 볼 상태 정리 (임시 포즈 해제) 후
     this.animators.dudu.setPose(s.dudu);                       // 단계 포즈로 즉시 교체 → Idle 움직임 계속
     this.animators.target.setPose(s.target);
+    this._releasePast(name);
 
     if (name === 'intro') {
       this.introStep = 0;                              // 0: 두두 말풍선만 → 1: 사도 말풍선 추가
@@ -186,6 +187,17 @@
       this._revealScore();
     }
     document.dispatchEvent(new CustomEvent('result:state', { detail: { state: name, scoreKey: this.data.scoreKey } }));
+  };
+
+  /* 지난 단계의 캐릭터 애니메이션을 메모리에서 내려놓음 (모바일 메모리 부족으로 탭이 종료되는 문제 대응)
+     지금 단계 · 이후 단계 · 볼 늘리기 포즈만 남김. 화면에 보이는 것은 바뀌지 않음 */
+  ResultScreen.prototype._releasePast = function (name) {
+    var ch = this.ch, r = ch.results[this.data.scoreKey];
+    var keep = { dudu: ['cheekHolding', 'cheekAfter', r.dudu], target: ['cheekHolding', 'cheekAfter', r.target] };
+    if (name !== 'result') { keep.dudu.push(ch.eating.dudu); keep.target.push(ch.eating.target); }
+    if (name === 'intro') { keep.dudu.push(ch.intro.dudu); keep.target.push(ch.intro.target); }
+    this.animators.dudu.release(keep.dudu);
+    this.animators.target.release(keep.target);
   };
 
   /* 점수 발표: 하트 오브젝트가 먼저 톡 → 숫자들이 겹쳐 가며 빠르게 바뀌다 점점 느려져 결과 점수에서 멈춤 */
