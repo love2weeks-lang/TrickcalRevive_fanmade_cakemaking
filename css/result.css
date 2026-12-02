@@ -155,6 +155,32 @@
 .result-btn:active img,
 .result-btn.is-pressed img { transform: scale(0.97); transition-duration: 0.08s; }
 .result-btn:focus-visible { outline: 4px solid rgba(160, 40, 50, 0.6); outline-offset: 2px; border-radius: 60px; }
+.result-btn[hidden] { display: none; }
+.result-btn[aria-busy="true"] { cursor: progress; }
+
+/* 결과 카드 저장: 안내 문구 · (다운로드 · 새 창이 모두 막혔을 때) 화면 안 미리보기 */
+.card-toast {
+  position: absolute; left: 50%; bottom: 150px; z-index: 60;
+  transform: translate(-50%, 20px);
+  padding: 22px 44px; border-radius: 40px;
+  background: rgba(70, 40, 30, 0.88); color: #fff8ee;
+  font-size: 34px; font-weight: 700; white-space: nowrap;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+}
+.card-toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
+.card-preview {
+  position: absolute; inset: 0; z-index: 70;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+  background: rgba(0, 0, 0, 0.72); cursor: default;
+}
+.card-preview img { height: 900px; width: auto; border-radius: 12px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); -webkit-touch-callout: default; user-select: auto; }
+.card-preview p { margin: 0; color: #fff; font-size: 32px; font-weight: 700; }
+.card-preview__close {
+  position: absolute; right: 40px; top: 30px; width: 90px; height: 90px;
+  border: 0; border-radius: 50%; background: #fff8ee; color: #5a3a2a;
+  font-size: 60px; line-height: 1; cursor: pointer;
+}
 
 @keyframes pop-in {
   0%   { opacity: 0; transform: scale(0.85); }
@@ -172,4 +198,5 @@
   .result.is-ready .result-bubble:not([hidden]) { animation: none; }
   .result[data-state="result"] .result-heart { animation: none; opacity: 1; }
   .result-btn img { transition: none; }
+  .card-toast { transition: none; }
 }

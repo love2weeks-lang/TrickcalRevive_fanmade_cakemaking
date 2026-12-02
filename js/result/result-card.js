@@ -1,0 +1,207 @@
+/* =========================================================
+   결과 카드 저장 — 버튼을 누를 때만 1080×1350 캔버스 한 장에 그려 PNG 로 내보냄
+   - 레이어 (아래 → 위): BG_앞 · 방 배경 · 두두 · 사도 · 탁자 · 케이크 · 하트(100·MAX) · 리본
+     방 배경~하트는 리본 안쪽(안쪽마스크)으로 잘라서 그림
+   - 표정·점수는 결과 화면 데이터 그대로 (점수 다시 계산하지 않음)
+   - 내보내기: 모바일(터치) + 파일 공유 지원 → 공유 시트 / 아니면 다운로드 / 그것도 안 되면 새 창 · 화면 안 미리보기
+   - Blob URL 은 쓰고 나면 해제, 실패하면 안내 문구
+   좌표 · 파일: js/result/card-data.js (Result.CARD)
+   ========================================================= */
+(function (global) {
+  'use strict';
+
+  var Result = global.Result;
+  var CREAM_SINGLE = { x: 699, y: 400 };     // 한 장짜리 케이크 이미지 위치 (css/result.css .cake-part--single)
+
+  function loadImage(src) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.decoding = 'async';
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { reject(new Error('이미지를 불러오지 못함: ' + src)); };
+      img.src = src;
+    });
+  }
+
+  /* 카드에 그릴 것 목록 (결과 화면 데이터 → 카드 좌표) */
+  function plan(data, ch) {
+    var C = Result.CARD, cc = C.characters[data.target];
+    if (!cc) return null;
+    var r = ch.results[data.scoreKey];
+    var f = function (k) { return cc.dir + C.files[k]; };
+
+    // 사도: 결과 화면 포즈 프레임을 같은 크기로 옮김
+    var t = ch.poses[r.target][cc.target.frame];
+    var target = { src: t[0], x: t[3] + cc.target.offset.x, y: t[4] + cc.target.offset.y, w: t[1], h: t[2] };
+
+    // 두두: 오프닝 프레임 (오프닝 좌표) + 반전·축소 transform
+    var A = global.Opening.CHARACTER_ANCHOR;
+    var pose = global.Opening.characterPoses[r.dudu];
+    var fr = pose.frames[cc.dudu.frame[r.dudu] || 0];
+    var dudu = { src: fr.src, x: A.x + fr.dx - fr.w / 2, y: A.y + fr.dy - fr.h, w: fr.w, h: fr.h };
+
+    // 케이크: 결과 화면과 같은 레이어 순서
+    var cake = data.cakeImage
+      ? [{ src: data.cakeImage, x: CREAM_SINGLE.x, y: CREAM_SINGLE.y }]
+      : global.Cake.cakeLayers(data.cake);
+    cake = cake.map(function (l) {
+      return { src: l.src, x: l.x + cc.cakeOffset.x, y: l.y + cc.cakeOffset.y, w: l.w, h: l.h };
+    });
+
+    return {
+      cc: cc, hearts: !!r.hearts,
+      srcs: { front: f('front'), room: f('room'), mask: f('mask'), ribbon: f('ribbon'), table: f('table'),
+              heart: f('heart'), dudu: dudu.src, target: target.src },
+      dudu: dudu, target: target, cake: cake
+    };
+  }
+
+  function draw(ctx, img, b) {
+    ctx.drawImage(img, b.x, b.y, b.w || img.naturalWidth, b.h || img.naturalHeight);
+  }
+
+  /* 카드 PNG Blob 만들기 */
+  Result.renderCard = function (data, ch) {
+    var C = Result.CARD, p = plan(data, ch);
+    if (!p) return Promise.reject(new Error('이 사도의 결과 카드 데이터가 없음: ' + data.target));
+    var keys = Object.keys(p.srcs).filter(function (k) { return k !== 'heart' || p.hearts; });
+    var jobs = keys.map(function (k) { return loadImage(p.srcs[k]); })
+      .concat(p.cake.map(function (l) { return loadImage(l.src); }));
+
+    return Promise.all(jobs).then(function (imgs) {
+      var im = {};
+      keys.forEach(function (k, i) { im[k] = imgs[i]; });
+      var cakeImgs = imgs.slice(keys.length);
+      var cc = p.cc;
+
+      var canvas = document.createElement('canvas');
+      canvas.width = C.width; canvas.height = C.height;
+      var ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+
+      // 1) 리본 안쪽 내용: 방 → 두두 → 사도 → 탁자 → 케이크 → 하트
+      draw(ctx, im.room, cc.roomBg);
+      ctx.save();
+      ctx.setTransform.apply(ctx, cc.dudu.transform);
+      draw(ctx, im.dudu, p.dudu);
+      ctx.restore();
+      draw(ctx, im.target, p.target);
+      draw(ctx, im.table, cc.table);
+      p.cake.forEach(function (l, i) { draw(ctx, cakeImgs[i], l); });
+      if (p.hearts) draw(ctx, im.heart, cc.hearts);
+      // 2) 리본 안쪽 모양으로 자르기
+      ctx.globalCompositeOperation = 'destination-in';
+      ctx.drawImage(im.mask, 0, 0, C.width, C.height);
+      // 3) 맨 아래 바탕 (BG_앞) 을 뒤에 깔기
+      ctx.globalCompositeOperation = 'destination-over';
+      ctx.drawImage(im.front, 0, 0, C.width, C.height);
+      // 4) 리본 프레임 맨 위
+      ctx.globalCompositeOperation = 'source-over';
+      draw(ctx, im.ribbon, cc.ribbon);
+
+      return new Promise(function (resolve, reject) {
+        canvas.toBlob(function (blob) {
+          canvas.width = canvas.height = 0;            // 캔버스 메모리 바로 반환 (모바일)
+          if (blob) resolve(blob); else reject(new Error('PNG 변환 실패'));
+        }, 'image/png');
+      });
+    });
+  };
+
+  /* ---------- 내보내기 ---------- */
+  function preferShare() {
+    return !!(global.matchMedia && global.matchMedia('(pointer: coarse)').matches);
+  }
+
+  function tryShare(blob, name) {
+    if (!preferShare() || !navigator.share || !navigator.canShare || typeof File !== 'function') return Promise.resolve(false);
+    var file;
+    try { file = new File([blob], name, { type: 'image/png' }); } catch (e) { return Promise.resolve(false); }
+    if (!navigator.canShare({ files: [file] })) return Promise.resolve(false);
+    return navigator.share({ files: [file] }).then(function () { return 'shared'; }, function (e) {
+      if (e && e.name === 'AbortError') return 'cancelled';     // 사용자가 공유 창을 닫음
+      return false;                                             // 권한 등 실패 → 다운로드로
+    });
+  }
+
+  function download(url, name) {
+    var a = document.createElement('a');
+    if (!('download' in a)) return false;
+    a.href = url; a.download = name; a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    return true;
+  }
+
+  /* 새 창 열기도 막히면 화면 안에 이미지를 띄워 길게 눌러 저장 */
+  function preview(stage, url, onClose) {
+    var wrap = document.createElement('div');
+    wrap.className = 'card-preview';
+    wrap.setAttribute('role', 'dialog');
+    wrap.setAttribute('aria-label', '결과 카드');
+    wrap.innerHTML = '<img alt="결과 카드"><p>이미지를 길게 누르거나 오른쪽 클릭해서 저장해 주세요</p>' +
+                     '<button type="button" class="card-preview__close" aria-label="닫기">×</button>';
+    wrap.querySelector('img').src = url;
+    function close() { wrap.remove(); onClose(); }
+    wrap.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (e.target === wrap || e.target.closest('.card-preview__close')) close();
+    });
+    stage.appendChild(wrap);
+    wrap.querySelector('.card-preview__close').focus({ preventScroll: true });   // 축소된 화면이 스크롤되지 않도록
+  }
+
+  function toast(stage, text) {
+    var el = stage.querySelector('.card-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'card-toast';
+      el.setAttribute('role', 'status');
+      stage.appendChild(el);
+    }
+    el.textContent = text;
+    el.classList.add('is-shown');
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.classList.remove('is-shown'); }, 2600);
+  }
+
+  /* 버튼 클릭 → 카드 저장 (중복 클릭 방지). screen = ResultScreen */
+  Result.saveCard = function (screen) {
+    var btn = screen.el.card, stage = screen.stage;
+    if (screen.cardBusy || screen.state !== 'result') return Promise.resolve();
+    screen.cardBusy = true;
+    btn.classList.add('is-pressed');
+    btn.setAttribute('aria-busy', 'true');
+    var name = Result.CARD.fileName(screen.ch.name, screen.data.scoreKey);
+    var url = null;
+
+    function done() {
+      screen.cardBusy = false;
+      btn.classList.remove('is-pressed');
+      btn.removeAttribute('aria-busy');
+    }
+    function revokeLater(ms) {
+      var u = url; url = null;
+      setTimeout(function () { URL.revokeObjectURL(u); }, ms);
+    }
+
+    return Result.renderCard(screen.data, screen.ch).then(function (blob) {
+      return tryShare(blob, name).then(function (shared) {
+        if (shared) return;
+        url = URL.createObjectURL(blob);
+        if (download(url, name)) { toast(stage, '결과 카드를 저장했어요'); revokeLater(10000); return; }
+        var win = global.open(url, '_blank');
+        if (win) { revokeLater(60000); return; }
+        var u = url; url = null;
+        preview(stage, u, function () { URL.revokeObjectURL(u); });
+      });
+    }).catch(function (e) {
+      console.error('[result-card]', e);
+      if (url) { URL.revokeObjectURL(url); url = null; }
+      toast(stage, '카드를 저장하지 못했어요. 잠시 후 다시 시도해 주세요');
+    }).then(done);
+  };
+})(window);

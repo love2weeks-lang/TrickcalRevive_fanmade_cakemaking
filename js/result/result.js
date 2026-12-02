@@ -54,7 +54,8 @@
       duduBubble: $('#duduBubble', stage),
       targetBubble: $('#targetBubble', stage),
       panel: $('#scorePanel', stage),
-      retry: $('#retryBtn', stage)
+      retry: $('#retryBtn', stage),
+      card: $('#cardBtn', stage)
     };
     this._setupCharacters();
     this._setupCheeks();
@@ -115,6 +116,18 @@
     el.retry.querySelector('.result-btn__off').src = file('retryOff');
     el.retry.querySelector('.result-btn__on').src = file('retryOn');
     el.retry.addEventListener('click', function () { self.retry(); });
+
+    // 결과 카드 저장 (js/result/result-card.js). 카드 데이터가 있는 사도만 버튼 표시
+    if (el.card) {
+      if (Result.saveCard && Result.CARD && Result.CARD.characters[this.data.target]) {
+        box(el.card, L.cardBtn);
+        el.card.querySelector('.result-btn__off').src = file('cardOff');
+        el.card.querySelector('.result-btn__on').src = file('cardOn');
+        el.card.addEventListener('click', function () { Result.saveCard(self); });
+      } else {
+        el.card.hidden = true;
+      }
+    }
 
     // 점수 발표: 하트 오브젝트 + 점수 숫자 6종 (숫자는 미리 겹쳐 두고 표시만 바꿈)
     var heart = $('.score-panel__heart', el.panel);
@@ -184,6 +197,7 @@
       this._bubble(el.duduBubble, null);
       this._bubble(el.targetBubble, s.bubble);
       el.retry.disabled = false;
+      if (el.card) el.card.disabled = false;
       this._revealScore();
     }
     document.dispatchEvent(new CustomEvent('result:state', { detail: { state: name, scoreKey: this.data.scoreKey } }));
