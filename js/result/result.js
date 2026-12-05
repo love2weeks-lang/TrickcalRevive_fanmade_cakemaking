@@ -379,8 +379,31 @@
     return data;
   }
 
+  /* 선택값 확인: 빠지거나 잘못된 값이 있으면 그 단계 화면 주소, 모두 있으면 null
+     (저장값이 사라진 채 결과 화면이 열려 '아멜리아 60점 + 빈 케이크'가 되는 것 방지. 장식 화면의 확인과 같은 방식) */
+  function missingStepUrl(state) {
+    var C = global.Cake || {};
+    var has = function (list, id) { return (list || []).some(function (x) { return x.id === id; }); };
+    if (!Result.characters[state.selectedCharacterId]) return 'select.html';
+    if (!has(C.creams, state.selectedCreamId)) return 'cream.html';
+    if (!(C.findTopping ? C.findTopping(state.selectedToppingId) : has(C.toppings, state.selectedToppingId))) return 'topping.html';
+    if (!has(C.decorations, state.selectedDecorationId)) return 'decoration.html';
+    return null;
+  }
+
   /* 부트스트랩 */
   document.addEventListener('DOMContentLoaded', function () {
+    // 확인용 주소 옵션(?score · ?target)이 없을 때만 선택값 확인
+    var q = new URLSearchParams(window.location.search);
+    if (!q.get('score') && !q.get('target')) {
+      var back = missingStepUrl(GameState.get());
+      if (back) {
+        console.warn('[result] 선택값이 없거나 잘못됨 →', back, '로 이동');
+        window.location.replace(back);
+        return;
+      }
+    }
+
     var stage = document.getElementById('stage');
     StageFit.init({ stage: stage, fitMode: CFG.fitMode });
     stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
